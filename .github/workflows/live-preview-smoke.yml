@@ -56,8 +56,9 @@ jobs:
               assert.equal(await page.evaluate(()=>window.OzanScope.read().companyId),first.companyId);
               assert.equal(await page.evaluate(async()=>(await window.OzanApi.request('/health')).code),'LOCAL_PREVIEW');
               console.log('PASS: session survives reload; API disabled');
-              await page.locator('#addBookingBtn').click();
-              await page.locator('#bookingWindow').waitFor({state:'visible',timeout:10000});
+              await page.locator('#addBtn').click({timeout:10000});
+              await page.locator('[data-quick-action="booking"]').click({timeout:10000});
+              await page.locator('#bookingWindow.is-open').waitFor({state:'visible',timeout:10000});
               console.log('PASS: booking form opens');
               assert.deepEqual(external,[]);
               assert.deepEqual(errors,[]);

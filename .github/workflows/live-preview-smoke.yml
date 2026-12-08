@@ -43,6 +43,8 @@ jobs:
               const initial=await page.evaluate(()=>({company:window.OzanScope.read().companyId,local:window.OzanScope.read().developerLocal,server:window.OzanScope.read().serverVerified,trial:window.MyfntVisitorTrial.isActive(),plan:window.MyfntPlans.companyCode(),limit:window.MyfntFeatureGate.checkCount('bookings_limit',100000).ok,pay:window.MyfntVisitorTrial.canCreate('payments'),overlay:!!document.querySelector('#mfVisitorOverlay:not([hidden])'),packages:window.MyfntRepositories.packages.all().length,blocked:[...document.querySelectorAll('.window[id]')].filter(el=>window.OzanGate.blockedWindow(el.id)).map(el=>el.id)}));
               console.log('Developer state:',JSON.stringify(initial));
               assert.equal(initial.local,true);assert.equal(initial.server,false);assert.equal(initial.trial,false);assert.equal(initial.plan,'ULTRA');assert.equal(initial.limit,true);assert.equal(initial.pay,true);assert.equal(initial.overlay,false);assert.equal(initial.packages,5);assert.deepEqual(initial.blocked,[]);
+              const permissions=await page.evaluate(()=>({primary:window.MyfntPrimaryDevice.isPrimary(),denied:window.OzanPermissions.caps.filter(([cap])=>!window.OzanPermissions.can(cap)).map(([cap])=>cap),settingsBlocked:window.OzanProductionTools?.ownerOnly?.('companySettingsWindow')}));
+              console.log('Local permissions:',JSON.stringify(permissions));assert.equal(permissions.primary,true);assert.deepEqual(permissions.denied,[]);assert.notEqual(permissions.settingsBlocked,true);
               console.log('PASS: direct boot, unrestricted local plan, no visitor modal, all window gates');
               await page.locator('#addBtn').click();await page.locator('[data-quick-action="booking"]').click();
               await page.locator('#bookingWindow.is-open').waitFor({state:'visible',timeout:10000});
@@ -50,6 +52,9 @@ jobs:
               await page.locator('#bookingWindow [data-window-close]').first().click();
               await page.locator('#menuBtn').click();await page.locator('#menuWindow.is-open').waitFor({state:'visible',timeout:10000});
               console.log('PASS: main menu opens');
+              await page.locator('#menuWindow [data-window-close]').first().click();
+              await page.locator('#addBtn').click();await page.locator('[data-quick-action="receipt"]').click();await page.locator('#receiptWindow.is-open').waitFor({state:'visible',timeout:10000});
+              console.log('PASS: receipt form opens');
               await page.reload();await ready();
               assert.equal(await page.evaluate(()=>window.OzanScope.read().companyId),initial.company);
               assert.equal(await page.evaluate(async()=>(await window.OzanApi.request('/health')).code),'LOCAL_PREVIEW');

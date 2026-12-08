@@ -38,6 +38,9 @@ async function boot(){
  const deviceId=same&&old.deviceId||uid();
  const s={...(same?old:{}),userId:u.id,companyId:c.id,phone:u.phone,token:same&&old.token||uid(),sessionId:same&&old.sessionId||uid(),deviceId,deviceName:'معاينة المطورين',createdAt:same&&old.createdAt||Date.now(),lastSeenAt:Date.now(),expires:8640000000000000,demo:true,developerLocal:true,serverVerified:false,isPrimary:true,primaryDeviceId:deviceId,credentialRevision:Number(u.credentialRevision||0)};
  localStorage.setItem(SESSION,JSON.stringify(s));
+ // Primary assignment is only for this local demo, never server attestation.
+ localStorage.setItem('myfnt.device.id.v1',deviceId);
+ localStorage.setItem('myfnt.primary-device.v1.'+encodeURIComponent(c.id),JSON.stringify({deviceId,companyId:c.id,name:'معاينة المطورين',assignedAt:new Date().toISOString(),schemaVersion:2}));
  const pending=read(PENDING,null);
  if(pending?.companyId===c.id&&pending.type===c.type&&Array.isArray(pending.packagePreset)&&c.isVisitorTrial===true){
   await window.MyfntLocal.seedVisitorPackages({companyId:c.id,userId:u.id,preset:pending.packagePreset});

@@ -78,7 +78,7 @@
   try{const r=await window.OzanApi.request('/sessions/'+encodeURIComponent(form.dataset.sessionId)+'/revoke',{method:'POST',body:{password}});if(key!==sessionScope())return;if(!r?.ok){status.textContent=r?.code==='REAUTH_REQUIRED'?'كلمة المرور غير صحيحة.':'لم يؤكد الخادم حذف الجلسة؛ حاول مجددًا.';return;}form.reset();await loadServerSessions();showToast('تم إلغاء الجلسة على الخادم','success');}catch(e){status.textContent='تعذر إلغاء الجلسة.';}finally{password='';delete form.dataset.busy;button.disabled=false;}});
  function renderTeam(){const cur=ensureCurrentSession(),rows=readSessions();const badge=el('myfntPrimaryDeviceStatus'),btn=el('myfntAssignPrimaryDevice');
   const info=primaryStatus();
-  if(badge)badge.textContent=info.isPrimary?'هذا الجهاز هو الرئيسي المعتمد في Laravel':
+  if(badge)badge.textContent=info.isPrimary?(isServerSession()?'هذا الجهاز هو الرئيسي المعتمد في Laravel':'هذا الجهاز هو الرئيسي محليًا — معاينة المطورين'):
    info.serverVerified?(info.assigned?'الجهاز الرئيسي محفوظ على الخادم؛ يمكنك نقله هنا بكلمة المرور.':'لا يوجد جهاز رئيسي معتمد بعد.'):
    isServerSession()?'جارٍ التحقق من صلاحية الجهاز مع Laravel…':
    info.assigned?'الجهاز الرئيسي المحلي: '+info.primaryDeviceName:'لم يتم تعيين جهاز رئيسي محليًا';

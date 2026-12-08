@@ -57,6 +57,8 @@ document.addEventListener('DOMContentLoaded',async()=>{
   for(const id of ['ozAuth','ozGuestGate','mfVisitorOverlay','mfVisitorExpiredOverlay','ozSetupWelcome','ozLocalSync','ozAuthAccount','ozSetupProgress','ozQuickSetup','ozCountryDialog','ozPrivacyDialog','installGuide']){const n=document.getElementById(id);if(n)n.hidden=true;}
   document.body.classList.remove('oz-auth-open','myfnt-server-auth-required');
   const b=document.getElementById('ozLoginBtn');if(b){b.innerHTML='<i class="fa-solid fa-user-gear"></i> ملفي الشخصي';b.onclick=open;}
+  document.dispatchEvent(new Event('ozan:auth-changed'));
+  document.dispatchEvent(new Event('myfnt:primary-device-changed'));
   done({ok:true,savedCredential:true,reason:'developer-local'});
  }catch(e){console.error('[MYFNT developer boot]',e);window.MyfntStartupGate?.failed?.('تعذر تهيئة المعاينة المحلية. لم تُحذف البيانات.',e);done({ok:false,savedCredential:true,reason:'developer-local-error'});}
 });

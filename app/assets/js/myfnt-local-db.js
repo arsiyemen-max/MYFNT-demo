@@ -5167,7 +5167,7 @@
   const identity=await ensureWorkspaceIdentity({companyId,userId});
   if(!same())throw Error('تغيرت مساحة الزائر');
   const cid=identity.company_id,uid=identity.user_id,stamp=now();
-  const plan=window.MyfntOnboardingPackages.build(activity,[0]);
+  const plan=window.MyfntOnboardingPackages.build(activity,company.developerLocal===true?[0,1,2,3,4]:[0]);
   const rows=await Promise.all(plan.map(async p=>{const r=await window.MyfntMappers.package.toRow(p,{uuidFor,company_id:cid,currency:'YER'});assertCoreRow('booking_packages',r);if(r.company_id!==cid)throw Error('نطاق الباقة غير صالح');return withFingerprint({...r,local_version:1,server_version:0,server_origin:false,created_at:stamp,updated_at:stamp});}));
   if(!same()||new Set(rows.map(r=>r.id)).size!==5)throw Error('تغيرت مساحة الزائر أو تكررت معرفات الباقات');
   const db=await open();

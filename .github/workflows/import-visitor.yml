@@ -1,0 +1,53 @@
+name: Import visitor preview and validate
+on:
+  push:
+    branches: [main]
+    paths: ["visitor-export/manifest.json"]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate transfer and extract only static visitor files
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, zipfile, io, stat, re
+          from pathlib import Path
+          root=Path('visitor-export')
+          m=json.loads((root/'manifest.json').read_text())
+          assert m['version']=='2.17.246' and m['files']==174
+          parts=[]
+          for i,p in enumerate(m['parts']):
+              assert p['name']==f'part-{i:03d}.bin'
+              b=(root/p['name']).read_bytes()
+              assert len(b)==p['bytes'] and hashlib.sha256(b).hexdigest()==p['sha256']
+              parts.append(b)
+          raw=b''.join(parts)
+          assert hashlib.sha256(raw).hexdigest()==m['sha256']
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              assert len(z.infolist())==174 and z.testzip() is None
+              assert len(set(z.namelist()))==174
+              for i in z.infolist():
+                  p=pathlib.PurePosixPath(i.filename)
+                  assert not p.is_absolute() and '..' not in p.parts and '\\' not in i.filename
+                  assert not stat.S_ISLNK(i.external_attr>>16) and not i.is_dir()
+                  assert i.filename in ('README.md','index.html','.nojekyll') or p.parts[0]=='app'
+                  assert p.suffix.lower() not in {'.php','.sql','.db','.zip','.har','.log'} and not p.name.startswith('.env')
+              for i in z.infolist():
+                  p=Path(i.filename); p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(z.read(i))
+          assert len(list(p for p in Path('app').rglob('*') if p.is_file()))==171
+          for p in Path('app').rglob('*.json'): json.loads(p.read_text())
+          print('Archive and publication boundary verified.')
+          PY
+          find app -name '*.js' -print0 | xargs -0 -n1 node --check
+      - name: Commit standalone visitor app
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- app index.html README.md .nojekyll
+          git rm -r visitor-export/
+          git commit -m "Import isolated MYFNT 2.17.246 visitor preview"
+          git push origin HEAD:refs/heads/main

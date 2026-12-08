@@ -1,0 +1,77 @@
+name: Live visitor Pages smoke
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/live-preview-smoke.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check public HTTP endpoints
+        run: |
+          set -eu
+          base=https://arsiyemen-max.github.io/MYFNT-demo
+          for p in index.html app/index.html app/manifest.json app/service-worker.js app/assets/js/visitor-experience.js app/assets/css/myfnt-all.css; do
+            code=$(curl -L --retry 3 --retry-delay 2 --max-time 25 -sS -o /tmp/myfnt-response -w '%{http_code}' "$base/$p")
+            test "$code" = 200
+            echo "$p HTTP $code ($(wc -c </tmp/myfnt-response) bytes)"
+          done
+          curl -fsSL "$base/app/manifest.json" | python3 -c 'import json,sys; m=json.load(sys.stdin); assert m["version"]=="2.17.246"; print("Manifest 2.17.246 OK")'
+      - name: Install test browser
+        run: |
+          npm install --no-save playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Public visitor browser test
+        run: |
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const base='https://arsiyemen-max.github.io/MYFNT-demo/';
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try{
+              const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+              const page=await ctx.newPage(),external=[],errors=[],failed=[];
+              page.on('pageerror',e=>errors.push(String(e)));
+              page.on('request',r=>{if(!r.url().startsWith(base)&&!/^(data|blob):/.test(r.url()))external.push(new URL(r.url()).origin);});
+              page.on('response',r=>{if(r.status()>=400)failed.push({status:r.status(),path:new URL(r.url()).pathname});});
+              const response=await page.goto(base+'app/index.html');
+              assert.equal(response.status(),200);
+              await page.locator('#mfVisitorOverlay').waitFor({state:'visible',timeout:30000});
+              await page.locator('[data-v-type]').first().click();
+              await page.locator('#mfVisitorNext').click();
+              await page.locator('#mfVisitorNext').click();
+              await page.waitForFunction(()=>window.MyfntVisitorTrial?.isActive?.()===true,{},{timeout:30000});
+              await page.waitForFunction(()=>document.querySelectorAll('.calendar-day').length===42,{},{timeout:30000});
+              await page.waitForFunction(()=>window.__myfntStartupGateResult?.kind==='hydrated',{},{timeout:30000});
+              const first=await page.evaluate(()=>({companyId:window.OzanScope.read().companyId,demo:window.OzanScope.read().demo,stores:!!window.MyfntLocal,limits:[window.MyfntVisitorTrial.limit('bookings'),window.MyfntVisitorTrial.canCreate('payments')]}));
+              assert.equal(first.demo,true);assert.equal(first.stores,true);
+              console.log('PASS: visitor onboarding, local workspace, 42 calendar cells');
+              await page.reload();
+              await page.waitForFunction(()=>window.__myfntStartupGateResult?.kind==='hydrated',{},{timeout:30000});
+              assert.equal(await page.evaluate(()=>window.OzanScope.read().companyId),first.companyId);
+              assert.equal(await page.evaluate(async()=>(await window.OzanApi.request('/health')).code),'LOCAL_PREVIEW');
+              console.log('PASS: session survives reload; API disabled');
+              await page.locator('#addBookingBtn').click();
+              await page.locator('#bookingWindow').waitFor({state:'visible',timeout:10000});
+              console.log('PASS: booking form opens');
+              assert.deepEqual(external,[]);
+              assert.deepEqual(errors,[]);
+              console.log('PASS: zero external requests and uncaught page errors');
+              console.log('HTTP errors observed:',JSON.stringify(failed));
+              const sw=await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();return {registered:!!r,active:!!r?.active,scope:r?.scope||null};});
+              console.log('PWA state:',JSON.stringify(sw));
+              if(sw.active){
+                await ctx.setOffline(true);
+                await page.reload({waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>window.__myfntStartupGateResult?.kind==='hydrated',{},{timeout:30000});
+                assert.equal(await page.evaluate(()=>window.OzanScope.read().companyId),first.companyId);
+                console.log('PASS: offline reload and same local session');
+              }else{console.log('NOT VERIFIED: offline reload (no active service worker at checkpoint)');}
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS

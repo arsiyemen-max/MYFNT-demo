@@ -1,0 +1,42 @@
+{
+  "version": "2.17.246",
+  "sha256": "aa32787b81156796402e61157aaa255d7e122ccaaa0c8d2e3ba424edfcd02186",
+  "files": 174,
+  "parts": [
+    {
+      "name": "part-000.bin",
+      "sha256": "94df91b9c8c7301b8df2323cb010829001de94f1cb5c6d639f87a1eec966c2d5",
+      "bytes": 240000
+    },
+    {
+      "name": "part-001.bin",
+      "sha256": "a8ab208362f39143f6bf395ed52d641bf37d14198b7f4314ba0abdaee62333ee",
+      "bytes": 240000
+    },
+    {
+      "name": "part-002.bin",
+      "sha256": "a650e079a7ec4a74936eaf9a5a186f7b1661ebc88967e4141141edf6c443ec59",
+      "bytes": 240000
+    },
+    {
+      "name": "part-003.bin",
+      "sha256": "dca216f21a64fd27061c1381af65aefc87a218de390c47502cfa0d1bf6b5c234",
+      "bytes": 240000
+    },
+    {
+      "name": "part-004.bin",
+      "sha256": "e5c999cfbe93ef648c9277585d09d1878a01354227d870bf09a00199f200ebfa",
+      "bytes": 240000
+    },
+    {
+      "name": "part-005.bin",
+      "sha256": "4ca262cdd1cfa89a68eaf681615fa5dbf01a4760be34939b52b3e0c6650d8987",
+      "bytes": 240000
+    },
+    {
+      "name": "part-006.bin",
+      "sha256": "0eaf285e27cbf810ed11ca2f6d4d4dcb499b0f42a5cc4c23945425346f1dd078",
+      "bytes": 210056
+    }
+  ]
+}

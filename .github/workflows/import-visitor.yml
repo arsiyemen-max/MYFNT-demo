@@ -51,3 +51,47 @@ jobs:
           git rm -r visitor-export/
           git commit -m "Import isolated MYFNT 2.17.246 visitor preview"
           git push origin HEAD:refs/heads/main
+
+      - name: Install Chromium for isolated smoke test
+        run: |
+          npm install --no-save playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Test actual visitor onboarding and local reload
+        run: |
+          mkdir -p /tmp/myfnt-web/MYFNT-demo
+          cp -a app index.html /tmp/myfnt-web/MYFNT-demo/
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory /tmp/myfnt-web >/tmp/myfnt-web.log 2>&1 &
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const context=await browser.newContext({viewport:{width:390,height:844}});
+            const page=await context.newPage(),remote=[],errors=[];
+            page.on('pageerror',e=>{errors.push(String(e));console.log('Page error:',String(e));});
+            page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:8000/')&&!/^(data|blob):/.test(r.url()))remote.push(new URL(r.url()).origin);});
+            page.on('console',m=>{if(m.type()==='error')console.log('Console:',m.text().slice(0,300));});
+            try{
+              await page.goto('http://127.0.0.1:8000/MYFNT-demo/app/index.html');
+              await page.locator('#mfVisitorOverlay').waitFor({state:'visible',timeout:30000});
+              await page.locator('[data-v-type]').first().click();
+              await page.locator('#mfVisitorNext').click();
+              await page.locator('#mfVisitorNext').click();
+              await page.waitForFunction(()=>window.MyfntVisitorTrial?.isActive?.()===true,{},{timeout:30000});
+              await page.waitForFunction(()=>document.querySelectorAll('.calendar-day').length===42,{},{timeout:30000});
+              await page.waitForFunction(()=>window.__myfntStartupGateResult?.kind==='hydrated',{},{timeout:30000});
+              const first=await page.evaluate(()=>window.OzanScope.read());
+              assert.equal(first.demo,true);
+              await page.reload();
+              await page.waitForFunction(()=>window.MyfntVisitorTrial?.isActive?.()===true,{},{timeout:30000});
+              assert.equal(await page.evaluate(()=>window.OzanScope.read().companyId),first.companyId);
+              assert.equal(await page.evaluate(async()=>{const r=await window.OzanApi.request('/health');return r.code;}),'LOCAL_PREVIEW');
+              assert.deepEqual(remote,[]);
+              assert.deepEqual(errors,[]);
+              console.log('Visitor workspace and reload verified; no external requests observed.');
+            }catch(e){
+              console.log('Boot evidence:',JSON.stringify(await page.evaluate(()=>({gate:window.__myfntStartupGateResult,boot:window.MyfntStartupGate?.diagnostic?.(),visitor:!!window.MyfntVisitorTrial,overlay:document.querySelector('#mfVisitorOverlay')?.hidden,scope:!!window.OzanScope?.read?.(),cells:document.querySelectorAll('.calendar-day').length})).catch(()=>null)));
+              throw e;
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS

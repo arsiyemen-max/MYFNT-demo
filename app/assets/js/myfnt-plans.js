@@ -45,7 +45,7 @@
    const expired=Boolean((verified&&['expired','free'].includes(remote?.planStatus))||(expiresMs!==null&&now>=expiresMs));
    return {purchasedCode:code,effectiveCode:expired?'BASIC':code,expiresAt,expired,downgraded:expired&&code!=='BASIC',source:verified?'server':'local'};
  }
- function companyCode(){return subscriptionStatus().effectiveCode;}
+ function companyCode(){return window.OzanScope?.read?.()?.developerLocal===true?'ULTRA':subscriptionStatus().effectiveCode;}
  const ALIASES=Object.freeze({extra_users_limit:'users_limit',sms_annual_limit:'sms_yearly_limit',google_drive_enabled:'google_drive_sync',cloud_sync_enabled:'cloud_sync',manual_backup_enabled:'manual_backup',backups_limit:'backup_retention_limit',excel_export_enabled:'bookings_excel_export',image_download_enabled:'booking_receipt_download'});
  function feature(name,code=companyCode()){const p=get(code);if(!p)return undefined;if(Object.prototype.hasOwnProperty.call(p,name))return p[name];const canonical=ALIASES[name];return canonical? p[canonical]:undefined;}
  function allowed(name,code=companyCode()){const value=feature(name,code);return (value===null&&get(code)&&Object.prototype.hasOwnProperty.call(get(code),ALIASES[name]||name))||value===true||value===-1||(typeof value==='number'&&value>0)||(typeof value==='string'&&!['none','disabled','false','0'].includes(value.toLowerCase()));}

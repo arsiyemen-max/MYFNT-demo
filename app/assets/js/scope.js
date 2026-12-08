@@ -22,7 +22,7 @@ window.OzanScope=(()=>{
   // Fail closed: a stale, deleted, or cross-company local identity must never unlock an old workspace.
   const u=accounts?.users?.find?.(user=>user.id===s.userId&&user.companyId===s.companyId);
   const c=accounts?.companies?.find?.(company=>company.id===s.companyId&&company.userId===s.userId);
-  if(!u||!c||u.phone!==s.phone||s.demo!==true||c.isVisitorTrial!==true||u.isVisitorTrial!==true)return null;
+  if(!u||!c||u.phone!==s.phone||s.demo!==true||s.developerLocal!==true||c.developerLocal!==true||u.developerLocal!==true||s.serverVerified===true)return null;
   if(Number(s.credentialRevision||0)!==Number(u.credentialRevision||0))return null;
   if(s.demo!==true){
    // Until Laravel's authenticated session is shipped, do not honor forged remote-session flags.

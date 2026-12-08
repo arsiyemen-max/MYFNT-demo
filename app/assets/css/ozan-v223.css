@@ -1,0 +1,27 @@
+/* OZAN 2.2.3 — offline SVG icons, independent mobile scrolling, profile page */
+i.fa-solid,i.fas,i.fa-brands{display:inline-flex;align-items:center;justify-content:center;vertical-align:-.13em;font-style:normal;line-height:1;flex-shrink:0}
+.oz-svg-icon{width:1em;height:1em;display:block;overflow:visible;fill:currentColor}
+i.fa-spin>.oz-svg-icon{animation:oz-svg-spin 1.2s linear infinite}@keyframes oz-svg-spin{to{transform:rotate(360deg)}}
+#ozTeamWindow,#receiptWindow,#ozProfileWindow{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100dvh;max-height:100dvh;overflow:hidden}
+#ozTeamWindow>.window__body,#receiptWindow>.window__body,#ozProfileWindow>.window__body{
+ display:block!important;box-sizing:border-box;min-width:0;min-height:0;height:auto;max-height:100%;max-width:none;width:100%;margin:0!important;
+ overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
+ touch-action:pan-y;position:relative;transform:none;will-change:auto;padding:14px 12px calc(36px + env(safe-area-inset-bottom));
+}
+#ozTeamWindow .oz-prod-panel{width:min(100%,720px);margin-inline:auto;box-sizing:border-box}
+#ozTeamWindow .oz-permission-grid,#ozTeamWindow form{min-width:0;max-width:100%}
+#ozTeamWindow .oz-permission-grid>div{grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr))}
+#receiptWindow .oz-receipt-hero,#receiptWindow .oz-receipt-picker,#receiptWindow .oz-receipt-summary,#receiptWindow .oz-receipt-input,#receiptWindow .oz-receipt-history{box-sizing:border-box;max-width:740px;margin-inline:auto;min-width:0}
+#receiptWindow .oz-receipt-history{max-height:min(36dvh,260px);-webkit-overflow-scrolling:touch;overscroll-behavior-y:auto;touch-action:pan-y}
+#receiptWindow .oz-receipt-page{overflow-wrap:anywhere}
+#ozTeamWindow :is(input,textarea,select),#receiptWindow :is(input,textarea,select){font-size:16px;touch-action:manipulation}
+.oz-profile-window .oz-profile-content{box-sizing:border-box;background:transparent;box-shadow:none;border:0;border-radius:0;width:min(100%,740px);max-width:740px;max-height:none!important;height:auto;overflow:visible!important;margin:0 auto;padding:12px 8px 30px;display:block}
+#ozProfileWindow #ozAccountClose{display:none}
+.oz-profile-window .oz-profile-overview,.oz-profile-window .oz-profile-extra{max-width:100%}
+.oz-profile-window .oz-profile-actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.oz-profile-window .oz-profile-content :is(input,button){max-width:100%;box-sizing:border-box}
+.oz-profile-window .oz-profile-content>h2{display:none}
+.oz-profile-window .oz-profile-content>p:first-of-type{padding:10px 12px;border-radius:12px;background:var(--surface-2);color:var(--text-2)}
+.oz-profile-window #ozProfilePhotoPreview{width:76px;height:76px}
+@media(max-width:450px){#ozTeamWindow>.window__body,#receiptWindow>.window__body,#ozProfileWindow>.window__body{padding-inline:11px;padding-bottom:calc(35px + env(safe-area-inset-bottom))}#ozTeamWindow .oz-prod-panel{padding:14px}#ozProfileWindow .oz-profile-content{padding:10px 2px 28px}}
+@media(prefers-reduced-motion:reduce){i.fa-spin>.oz-svg-icon{animation-duration:2.5s}}

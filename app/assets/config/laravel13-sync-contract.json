@@ -1,0 +1,1188 @@
+{
+  "contract_version": "3.0.0-unified",
+  "frontend_version": "2.16.133",
+  "identity": {
+    "entity_id": "uuid",
+    "client_uuid_is_canonical": true,
+    "server_must_preserve_uuid": true,
+    "operation_id": "uuid op_id",
+    "optimistic_lock": "base_version"
+  },
+  "tenant": {
+    "company_id_source": "authenticated server context",
+    "trust_client_company_id": false,
+    "new_company_activation_required_for_booking_create": false,
+    "pending_company_can_customize_settings": true
+  },
+  "bootstrap": {
+    "manifest": "GET /api/v1/bootstrap/manifest",
+    "batch": "GET /api/v1/bootstrap/batch",
+    "creates_sync_queue": false,
+    "critical_scopes": [
+      "config",
+      "working"
+    ],
+    "working_policy": "current year plus 180 future days",
+    "history_policy": "lazy/on-demand",
+    "audit_logs_policy": "never included in automatic device bootstrap"
+  },
+  "sync": {
+    "push": {
+      "endpoint": "POST /api/v1/sync/push",
+      "max_commands": 100,
+      "request_body": "commands[]",
+      "idempotency": "op_id",
+      "per_item_result": true,
+      "client_preflight": "MyfntSyncGuard.prepare",
+      "allowed_entities": [
+        "company_settings",
+        "booking_packages",
+        "booking_types",
+        "customers",
+        "bookings",
+        "payments",
+        "calendar_blocks",
+        "alert_rules",
+        "sms_approvals",
+        "booking_audit",
+        "payment_audit",
+        "sms_templates"
+      ],
+      "financial_delete": "void_only",
+      "response_preflight": "MyfntSyncGuard.validateAcknowledgements",
+      "operations": {
+        "default": [
+          "upsert",
+          "delete"
+        ],
+        "bookings": [
+          "upsert",
+          "archive",
+          "delete"
+        ],
+        "payments": [
+          "create",
+          "correct",
+          "reverse"
+        ],
+        "sms_approvals": [
+          "approve"
+        ]
+      },
+      "device_only_exclusions": [
+        "notifications",
+        "notification_jobs",
+        "error_logs",
+        "cashbox_controls"
+      ],
+      "server_required_checks": [
+        "session_authorization",
+        "company_isolation",
+        "primary_device_for_configuration_only",
+        "base_version_conflict",
+        "idempotency_op_id",
+        "sync_available_to_all_plans"
+      ],
+      "transport_status": "DISABLED until authenticated Laravel endpoints are deployed",
+      "cashbox_contract": "UNSUPPORTED: no cashbox push/pull until Laravel validates immutable close/reopen operations and op_id"
+    },
+    "pull": {
+      "endpoint": "GET /api/v1/sync/pull?cursor=&limit=",
+      "max_changes": 500,
+      "cursor": "monotonic server sequence",
+      "creates_sync_queue": false
+    },
+    "refresh": "push_pending_then_pull_cursor",
+    "refresh_never_bootstraps": true
+  },
+  "errors": {
+    "409": "VERSION_CONFLICT",
+    "422": "VALIDATION_OR_PLAN_LIMIT",
+    "429": "RATE_LIMIT",
+    "503": "RETRYABLE_SERVER_ERROR"
+  },
+  "plans": {
+    "default_new_account_plan": "BASIC",
+    "entitlements_endpoint": "GET /api/v1/entitlements",
+    "resolution_order": [
+      "company_activation",
+      "active_subscription",
+      "plan_features",
+      "company_feature_overrides",
+      "usage_or_direct_count"
+    ],
+    "resolved_fields": [
+      "feature_code",
+      "enabled",
+      "limit",
+      "period_type",
+      "used",
+      "remaining",
+      "config",
+      "source"
+    ],
+    "server_authoritative": true,
+    "feature_gate_errors": [
+      "FEATURE_NOT_AVAILABLE",
+      "PLAN_LIMIT_REACHED",
+      "MONTHLY_LIMIT_REACHED",
+      "YEARLY_LIMIT_REACHED",
+      "STORAGE_LIMIT_REACHED",
+      "SUBSCRIPTION_EXPIRED",
+      "COMPANY_NOT_APPROVED",
+      "INSUFFICIENT_SMS_BALANCE"
+    ],
+    "current_count_features": [
+      "bookings_limit",
+      "users_limit",
+      "message_numbers_limit",
+      "packages_limit",
+      "integration_accounts_limit",
+      "backup_retention_limit"
+    ],
+    "usage_counter_features": [
+      "sms_monthly_limit",
+      "sms_yearly_limit",
+      "exports_monthly_limit"
+    ],
+    "storage_features": [
+      "backup_storage_bytes"
+    ]
+  },
+  "sms_wallet": {
+    "server_authoritative": true,
+    "offline_generation_allowed": true,
+    "external_send_requires_server": true
+  },
+  "booking_identity": {
+    "type_field": "bookings.identity_type",
+    "number_field": "bookings.identity_number",
+    "api_shape": {
+      "identity": {
+        "type": "card|passport",
+        "number": "sensitive string or null"
+      }
+    },
+    "server_storage": "bookings.identity_number_ciphertext encrypted at server",
+    "log_and_general_export": "prohibited",
+    "source": "integrated bookings row; server encrypts identity_number; never logs identity"
+  },
+  "payment_tags": {
+    "field": "payments.tag_code",
+    "codes": [
+      "booking_payment",
+      "security_deposit",
+      "security_refund",
+      "security_forfeit",
+      "fine"
+    ],
+    "tag": "display label only",
+    "category_code_field": "payments.category_code",
+    "category_policy": "derived from tag_code/tag/direction; categories are informational, do not replace posting rules"
+  },
+  "cashbox": {
+    "policy": "one main cashbox per company",
+    "balance": "derive by currency from active posted movements",
+    "security_forfeit": "internal settlement only",
+    "controls": {
+      "table": "cashbox_controls",
+      "kinds": [
+        "opening",
+        "count",
+        "close",
+        "reopen"
+      ],
+      "opening_once_per_company_currency": true,
+      "cash_only": true,
+      "count_does_not_post_payment": true,
+      "sync_state": "local_only; server command contract not implemented",
+      "minor_units": true,
+      "count_difference_requires_reason": true,
+      "bootstrap_policy": "cashbox_controls must not be overwritten/deleted by bootstrap until authenticated immutable ledger implementation",
+      "adoption_required_before_bootstrap_replacement": true,
+      "remote_payment_closed_period_policy": "stage a conflict and do not mutate a locally closed cashbox period"
+    }
+  },
+  "database_schema": {
+    "database_name": "myfnt-local-3.1",
+    "indexeddb_version": 17,
+    "retired_stores_removed": true,
+    "status": "single clean V3 baseline; fresh IndexedDB 17 resets old stores; Laravel migrations not deployed"
+  },
+  "schema_baseline": {
+    "artifact": "assets/config/myfnt-unified-schema-v3.json",
+    "local_idb_version": 17,
+    "production_api_connected": false,
+    "schema_migrations_included": false,
+    "release": "2.15.92"
+  },
+  "media_storage_v1": {
+    "status": "contract_only_no_server_upload",
+    "disk": "public",
+    "root": "storage/app/public",
+    "public_url_prefix": "/storage/",
+    "company_logo": "companies/{company_id}/branding/logo.{ext}",
+    "company_media": "companies/{company_id}/media/{media_name}.{ext}",
+    "user_avatar": "users/{user_id}/avatars/profile.{ext}",
+    "allowed_types": [
+      "image/webp",
+      "image/jpeg",
+      "image/png",
+      "image/avif"
+    ],
+    "tenant_policy": "server derives company_id and user_id from authenticated session; never trust client storage_path",
+    "upload_policy": "Laravel stores validated binary, returns canonical media_id,path,url; local IndexedDB blob is retained for offline use"
+  },
+  "device_sessions_v1": {
+    "status": "contract_only_not_connected",
+    "owner": "Laravel API; localStorage device status is never an authority",
+    "tables": {
+      "account_devices": {
+        "columns": [
+          "id uuid PK",
+          "account_id uuid FK",
+          "company_id uuid FK",
+          "device_name varchar(120)",
+          "platform varchar(60)",
+          "public_key_fingerprint nullable",
+          "is_primary boolean",
+          "registered_at datetime",
+          "revoked_at nullable",
+          "last_seen_at nullable"
+        ],
+        "constraints": [
+          "UNIQUE(company_id, id)",
+          "at most one active primary device per company; enforce transactionally with company row lock"
+        ]
+      },
+      "account_sessions": {
+        "columns": [
+          "id uuid PK",
+          "device_id uuid FK",
+          "account_id uuid FK",
+          "company_id uuid FK",
+          "token_hash varchar(255)",
+          "created_at datetime",
+          "expires_at datetime",
+          "revoked_at nullable",
+          "last_seen_at nullable"
+        ],
+        "constraints": [
+          "session must belong to matching device, company and account"
+        ]
+      },
+      "primary_device_events": {
+        "columns": [
+          "id uuid PK",
+          "company_id uuid FK",
+          "device_id uuid FK",
+          "actor_account_id uuid FK",
+          "event varchar(40)",
+          "occurred_at datetime",
+          "reason nullable"
+        ]
+      }
+    },
+    "endpoints": {
+      "GET /api/v1/devices": "list current account devices, main device and active sessions",
+      "POST /api/v1/devices/enroll": "enroll bound device after verified authentication",
+      "POST /api/v1/devices/primary/assign": "first-time assignment after re-authentication; transaction and audit",
+      "POST /api/v1/devices/primary/transfer": "re-authenticate and atomically transfer; revoke prior capabilities",
+      "POST /api/v1/sessions/{id}/revoke": "revoke session after account verification",
+      "GET /api/v1/session/capabilities": "returns server-calculated can_edit_company_settings"
+    },
+    "security_rules": [
+      "Never trust device_id or is_primary from JSON body for authorization",
+      "Resolve account, company and device from authenticated server session",
+      "For every company settings write, validate active session, company match and active primary device on server",
+      "Require step-up verification for first assignment and transfer",
+      "Lock company row and update primary assignment + audit event in one DB transaction",
+      "After revocation prevent subsequent writes and stop sync until a renewed authenticated session",
+      "Never trust self-assignment stored in localStorage; local mode is for UX testing only"
+    ],
+    "offline_policy": "Allow local editing only with server-issued, time-limited capability after enrollment; before API, local primary flag is UX-only. Do not sync unauthorized company updates.",
+    "media_policy": "Company branding update uses the same primary-device server authorization; media download scoped by company, uploads stored privately by default."
+  },
+  "account_provisioning_v1": {
+    "status": "CONTRACT_ONLY_NO_SERVER_IMPLEMENTATION",
+    "mode": "local_demo_until_laravel_connected",
+    "endpoints": {
+      "start_verification": "POST /api/v1/auth/otp/start",
+      "verify_phone": "POST /api/v1/auth/otp/verify",
+      "register_workspace": "POST /api/v1/auth/register-workspace",
+      "session_capabilities": "GET /api/v1/session/capabilities"
+    },
+    "register_workspace": {
+      "single_transaction": [
+        "create_owner_account",
+        "create_company",
+        "create_company_settings",
+        "create_default_alert_rules",
+        "create_first_device",
+        "create_first_session",
+        "record_provisioning_event"
+      ],
+      "idempotency": "Unique registration_request_id plus normalized verified phone; retries return same company and account only when principal matches",
+      "first_device": "Must not silently grant primary privilege without trusted verification and explicit enrollment",
+      "rollback": "No partially created company or owner on transaction failure",
+      "authorization": "Company ID and session device derived server-side, never trusted from request",
+      "verification": "Demo OTP from client must never be accepted by production API"
+    },
+    "offline": "Do not create server-authenticated account while offline; local trial identity is separate and non-authoritative"
+  },
+  "onboarding_phone_first_v2": {
+    "status": "design_only_until_laravel_api_is_live",
+    "steps": [
+      "normalize_and_validate_e164_phone",
+      "POST /api/v1/auth/otp/start (provider sends SMS; generic reply)",
+      "POST /api/v1/auth/otp/verify (server returns short_lived_signup_ticket)",
+      "collect owner_name, company_name, activity_type and terms consent",
+      "POST /api/v1/auth/register-workspace with server-issued signup_ticket and idempotency_key",
+      "atomic server transaction: user, company, company_settings, alert_rules, welcome_notification, first_device, first_session",
+      "session authenticated on server; client bootstraps IndexedDB from canonical response"
+    ],
+    "required_profile_fields": [
+      "owner_name",
+      "company_name",
+      "activity_type"
+    ],
+    "security": [
+      "OTP generated and hashed server side; never delivered in API response or exposed in browser",
+      "signup ticket single-use short TTL and bound to verified phone",
+      "rate limit per phone and IP; attempts <=5; short expiration; cooldown",
+      "unique verified phone and account-company ownership; idempotent registration",
+      "principal device assigned only after secure server session; transfer requires reauthentication",
+      "no local OTP demo accepted as proof for server registration"
+    ],
+    "local_mode": "explicit_demo_only; local OTP not SMS and cannot issue server session"
+  },
+  "generated_password_after_otp_v1": {
+    "status": "backend_required_not_live",
+    "order": [
+      "verify_sms_otp_on_server",
+      "collect_profile_and_create_workspace_atomically",
+      "generate_cryptographically_secure_initial_credential_server_side",
+      "store_only_argon2id_password_hash",
+      "deliver_initial_credential_over_verified_phone_via_sms_provider_after_commit",
+      "allow_authenticated_password_change_with_reauthentication"
+    ],
+    "delivery_state": "pending until SMS provider confirms, never claim sent based only on queue insertion",
+    "security": [
+      "never expose initial password in API response or logs",
+      "do not resend or store plaintext credentials",
+      "rate limit sending and require OTP for recovery",
+      "prefer one-time password setup link over transmitting reusable passwords by SMS"
+    ],
+    "local_demo": "generate locally after demo OTP; display only once because no real SMS or Laravel server exists"
+  },
+  "configuration_authority_v1": {
+    "status": "contract_only_transport_not_connected",
+    "domains": [
+      "company_settings",
+      "companies",
+      "sms_templates",
+      "booking_packages",
+      "alert_rules",
+      "calendar_blocks"
+    ],
+    "local_write": "persist to IndexedDB immediately; pending revision must remain until server acknowledgement",
+    "online_check": "authenticated transport, idempotent operation id, company scoped, base server version",
+    "approved": "replace or confirm from canonical server snapshot and version",
+    "rejected": "restore only from authenticated versioned canonical server snapshot, retain rejection metadata",
+    "network_error": "retain local changes; never rollback on timeout/offline/5xx",
+    "concurrent_edit": "applyServerConfigurationDecision requires matching localRevision, rejects stale server decisions",
+    "server_endpoints": {
+      "push": "POST /api/v1/config/changes",
+      "snapshot": "GET /api/v1/config/snapshot"
+    },
+    "current_implementation": "Company profile revision plus atomic per-entity drafts on normalized saveBatch writes; no server transport or automatic rejection rollback for templates/packages/rules.",
+    "local_entity_revision_v2": {
+      "status": "implemented_local_ledger_only",
+      "atomic_with": [
+        "booking_packages",
+        "alert_rules",
+        "sms_templates",
+        "calendar_blocks",
+        "company_settings"
+      ],
+      "key": "config-entity-revision:{company_id}:{table}:{id}",
+      "writes": "only on content change; pending; version and localRevision; same IndexedDB transaction",
+      "read": "MyfntLocal.configurationEntityRevision(companyId, entityType, entityId)",
+      "limitations": "No remote dispatch; legacy writers not routed through saveBatch may not generate this revision. No automated rejection restore for these domains yet."
+    }
+  },
+  "implementation_status": "CONTRACT_ONLY_NOT_CONNECTED",
+  "uniqueness_and_sequences": {
+    "scope": "company_id",
+    "display_numbers": [
+      "booking_no",
+      "customer_no",
+      "receipt_no",
+      "movement_no"
+    ],
+    "immutability": "receipt and movement numbers immutable after posting",
+    "db_unique": "per-company and per-number-kind canonical unique constraint",
+    "op_id": "globally unique plus idempotent transaction application",
+    "sequence_authority": "Laravel must reserve company-scoped unique values atomically for multi-device sessions; local allocator only protects a single browser origin",
+    "conflict": "HTTP 409 with duplicate_business_number; preserve local row and report reconciliation, never silently reassign historical receipt"
+  },
+  "table_coverage_audit_v1": {
+    "audit_of": "myfnt-unified-schema-v3.json",
+    "local_db_version": 17,
+    "status": "DESIGN_CONTRACT_ONLY_NOT_EXECUTED",
+    "tables": {
+      "companies": {
+        "scope": "tenant_root",
+        "fields": [
+          "id",
+          "owner_user_id",
+          "name",
+          "type",
+          "currency",
+          "status",
+          "logo_object_key",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "source_of_truth": "server_authoritative",
+        "transport": "authenticated_provisioning_or_catalog",
+        "first_server_adoption": false,
+        "server_backup": true,
+        "conflict_policy": "server_authoritative",
+        "security_note": "server_enforce_tenant_and_ownership"
+      },
+      "users": {
+        "scope": "global",
+        "fields": [
+          "id",
+          "name",
+          "phone_e164",
+          "email",
+          "password_hash",
+          "status",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "source_of_truth": "server_authoritative",
+        "transport": "authenticated_provisioning_or_catalog",
+        "first_server_adoption": false,
+        "server_backup": false,
+        "conflict_policy": "server_authoritative",
+        "security_note": "global_server_admin_only"
+      },
+      "company_settings": {
+        "scope": "company",
+        "fields": [
+          "id",
+          "company_id",
+          "language_tag",
+          "calendar_kind",
+          "preferred_notification_time",
+          "currency",
+          "sync_mode",
+          "deposit_policy",
+          "allow_booking_overpayment",
+          "allow_receipt_over_remaining",
+          "required_fields",
+          "show_location_field",
+          "season_enabled",
+          "season_name",
+          "season_start_mmdd",
+          "season_end_mmdd",
+          "reminder_days",
+          "timezone_name",
+          "communication_policy",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "source_of_truth": "local_during_offline_server_after_ack",
+        "transport": "push_pull_after_backend",
+        "first_server_adoption": true,
+        "server_backup": true,
+        "conflict_policy": "optimistic_version_manual_on_divergence",
+        "security_note": "server_enforce_tenant_and_ownership",
+        "local_revision_field": "local_version (IndexedDB only; separate from server version)"
+      },
+      "plans": {
+        "scope": "global",
+        "fields": [
+          "id",
+          "code",
+          "name",
+          "limits_json",
+          "status",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "source_of_truth": "server_authoritative",
+        "transport": "authenticated_provisioning_or_catalog",
+        "first_server_adoption": false,
+        "server_backup": false,
+        "conflict_policy": "server_authoritative",
+        "security_note": "global_server_admin_only"
+      },
+      "company_subscriptions": {
+        "scope": "company",
+        "fields": [
+          "id",
+          "company_id",
+          "plan_id",
+          "status",
+          "starts_at",
+          "expires_at",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "source_of_truth": "server_authoritative",
+        "transport": "authenticated_provisioning_or_catalog",
+        "first_server_adoption": false,
+        "server_backup": false,
+        "conflict_policy": "server_authoritative",
+        "security_note": "server_enforce_tenant_and_ownership"
+      },
+      "booking_packages": {
+        "scope": "company",
+        "fields": [
+          "id",
+          "company_id",
+          "name",
+          "icon",
+          "regular_price_minor",
+          "season_price_minor",
+          "default_deposit_minor",
+          "currency",
+          "status",
+          "allow_double_booking",
+          "allow_discount",
+          "version",
+          "created_at",
+          "updated_at",
+          "legacy_id",
+          "package_version",
+          "built_in_local",
+          "color"
+        ],
+        "source_of_truth": "local_during_offline_server_after_ack",
+        "transport": "push_pull_after_backend",
+        "first_server_adoption": true,
+        "server_backup": true,
+        "conflict_policy": "optimistic_version_manual_on_divergence",
+        "security_note": "server_enforce_tenant_and_ownership",
+        "local_revision_field": "local_version (IndexedDB only; separate from server version)"
+      },
+      "booking_types": {
+        "scope": "company",
+        "fields": [
+          "id",
+          "company_id",
+          "code",
+          "name",
+          "active",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "source_of_truth": "local_during_offline_server_after_ack",
+        "transport": "push_pull_after_backend",
+        "first_server_adoption": true,
+        "server_backup": true,
+        "conflict_policy": "optimistic_version_manual_on_divergence",
+        "security_note": "server_enforce_tenant_and_ownership"
+      },
+      "customers": {
+        "scope": "company",
+        "fields": [
+          "id",
+          "company_id",
+          "customer_no",
+          "name",
+          "phone_e164",
+          "address",
+          "notes",
+          "version",
+          "created_at",
+          "updated_at",
+          "legacy_id",
+          "customer_no_key",
+          "phone_key",
+          "name_key",
+          "search_text",
+          "local_created_at",
+          "local_updated_at"
+        ],
+        "source_of_truth": "local_during_offline_server_after_ack",
+        "transport": "push_pull_after_backend",
+        "first_server_adoption": true,
+        "server_backup": true,
+        "conflict_policy": "optimistic_version_manual_on_divergence",
+        "security_note": "server_enforce_tenant_and_ownership"
+      },
+      "bookings": {
+        "scope": "company",
+        "fields": [
+          "id",
+          "company_id",
+          "booking_no",
+          "customer_id",
+          "event_date",
+          "starts_at",
+          "ends_at",
+          "confirmation",
+          "temporary_expires_at",
+          "status",
+          "amount_minor",
+          "paid_minor",
+          "currency",
+          "package_id",
+          "package_version",
+          "package_name_snapshot",
+          "package_price_minor_snapshot",
+          "deposit_minor_snapshot",
+          "discount_minor",
+          "surcharge_minor",
+          "adjustment_reason",
+          "agreed_total_minor",
+          "customer_name_snapshot",
+          "customer_phone_snapshot",
+          "address_snapshot",
+          "description",
+          "identity_type",
+          "identity_number",
+          "legacy_snapshot_unverified",
+          "created_by_id",
+          "created_by_name",
+          "updated_by_id",
+          "updated_by_name",
+          "version",
+          "created_at",
+          "updated_at",
+          "legacy_id",
+          "booking_no_key",
+          "search_text",
+          "local_created_at",
+          "local_updated_at",
+          "server_version"
+        ],
+        "source_of_truth": "local_during_offline_server_after_ack",
+        "transport": "push_pull_after_backend",
+        "first_server_adoption": true,
+        "server_backup": true,
+        "conflict_policy": "optimistic_version_manual_on_divergence",
+        "security_note": "server_enforce_tenant_and_ownership"
+      },
+      "payments": {
+        "scope": "company",
+        "fields": [
+          "id",
+          "company_id",
+          "booking_id",
+          "customer_id",
+          "receipt_no",
+          "movement_no",
+          "direction",
+          "amount_minor",
+          "currency",
+          "payment_method",
+          "external_reference",
+          "memo",
+          "tag",
+          "tag_code",
+          "category_code",
+          "posted_at",
+          "status",
+          "reversal_reason",
+          "version",
+          "created_at",
+          "updated_at",
+          "legacy_id",
+          "receipt_no_key",
+          "movement_no_key",
+          "booking_legacy_id",
+          "customer_legacy_id",
+          "balance_after_minor",
+          "cash_after_minor",
+          "balance_calculated_at",
+          "search_text",
+          "server_version"
+        ],
+        "source_of_truth": "local_during_offline_server_after_ack",
+        "transport": "push_pull_after_backend",
+        "first_server_adoption": true,
+        "server_backup": true,
+        "conflict_policy": "financial_manual",
+        "security_note": "server_enforce_tenant_and_ownership"
+      },
+      "booking_audit": {
+        "scope": "company",
+        "fields": [
+          "id",
+          "company_id",
+          "booking_id",
+          "action",
+          "changed_fields",
+          "reason",
+          "happened_at",
+          "before_json",
+          "after_json",
+          "source",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "source_of_truth": "local_during_offline_server_after_ack",
+        "transport": "push_pull_after_backend",
+        "first_server_adoption": true,
+        "server_backup": true,
+        "conflict_policy": "financial_manual",
+        "security_note": "server_enforce_tenant_and_ownership"
+      },
+      "payment_audit": {
+        "scope": "company",
+        "fields": [
+          "id",
+          "company_id",
+          "payment_id",
+          "actor_name_snapshot",
+          "action",
+          "reason",
+          "before_json",
+          "after_json",
+          "happened_at",
+          "source",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "source_of_truth": "local_during_offline_server_after_ack",
+        "transport": "push_pull_after_backend",
+        "first_server_adoption": true,
+        "server_backup": true,
+        "conflict_policy": "financial_manual",
+        "security_note": "server_enforce_tenant_and_ownership"
+      },
+      "cashbox_controls": {
+        "scope": "company",
+        "fields": [
+          "id",
+          "company_id",
+          "kind",
+          "currency",
+          "effective_date",
+          "amount_minor",
+          "expected_minor",
+          "difference_minor",
+          "reason",
+          "close_id",
+          "actor_name",
+          "created_at",
+          "version",
+          "updated_at"
+        ],
+        "source_of_truth": "server_after_activation",
+        "transport": "blocked_until_immutable_financial_endpoint",
+        "first_server_adoption": true,
+        "server_backup": true,
+        "conflict_policy": "manual_financial_review",
+        "security_note": "server_enforce_tenant_and_ownership"
+      },
+      "notifications": {
+        "scope": "company",
+        "fields": [
+          "id",
+          "company_id",
+          "user_id",
+          "title",
+          "body",
+          "read_at",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "source_of_truth": "device_runtime_or_server_events",
+        "transport": "not_generic_push",
+        "first_server_adoption": false,
+        "server_backup": false,
+        "conflict_policy": "local_or_server_generated",
+        "security_note": "server_enforce_tenant_and_ownership"
+      },
+      "sms_templates": {
+        "scope": "company",
+        "fields": [
+          "id",
+          "company_id",
+          "code",
+          "name",
+          "content",
+          "channel",
+          "enabled",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "source_of_truth": "local_during_offline_server_after_ack",
+        "transport": "push_pull_after_backend",
+        "first_server_adoption": true,
+        "server_backup": true,
+        "conflict_policy": "optimistic_version_manual_on_divergence",
+        "security_note": "server_enforce_tenant_and_ownership"
+      },
+      "sms_messages": {
+        "scope": "company",
+        "fields": [
+          "id",
+          "company_id",
+          "booking_id",
+          "recipient_e164",
+          "channel",
+          "status",
+          "provider_message_id",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "source_of_truth": "server_after_specialized_api",
+        "transport": "adoption_only_until_special_endpoint",
+        "first_server_adoption": true,
+        "server_backup": true,
+        "conflict_policy": "manual_review",
+        "security_note": "server_enforce_tenant_and_ownership"
+      },
+      "alert_rules": {
+        "scope": "company",
+        "fields": [
+          "id",
+          "company_id",
+          "name",
+          "event_code",
+          "when_kind",
+          "interval_unit",
+          "interval_value",
+          "recipient_kind",
+          "channels",
+          "customer_template",
+          "staff_template",
+          "priority",
+          "repeat_rule",
+          "enabled",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "source_of_truth": "local_during_offline_server_after_ack",
+        "transport": "push_pull_after_backend",
+        "first_server_adoption": true,
+        "server_backup": true,
+        "conflict_policy": "optimistic_version_manual_on_divergence",
+        "security_note": "server_enforce_tenant_and_ownership"
+      },
+      "company_backups": {
+        "scope": "company",
+        "fields": [
+          "id",
+          "company_id",
+          "object_key",
+          "size_bytes",
+          "checksum_sha256",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "source_of_truth": "server_after_specialized_api",
+        "transport": "adoption_only_until_special_endpoint",
+        "first_server_adoption": true,
+        "server_backup": false,
+        "conflict_policy": "manual_review",
+        "security_note": "server_enforce_tenant_and_ownership"
+      },
+      "support_tickets": {
+        "scope": "company",
+        "fields": [
+          "id",
+          "company_id",
+          "subject",
+          "status",
+          "priority",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "source_of_truth": "server_after_specialized_api",
+        "transport": "adoption_only_until_special_endpoint",
+        "first_server_adoption": true,
+        "server_backup": true,
+        "conflict_policy": "manual_review",
+        "security_note": "server_enforce_tenant_and_ownership"
+      },
+      "sync_conflicts": {
+        "scope": "company",
+        "fields": [
+          "id",
+          "company_id",
+          "entity_type",
+          "entity_id",
+          "resolution",
+          "resolved_at",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "source_of_truth": "device_runtime_or_server_events",
+        "transport": "not_generic_push",
+        "first_server_adoption": false,
+        "server_backup": false,
+        "conflict_policy": "local_or_server_generated",
+        "security_note": "server_enforce_tenant_and_ownership"
+      },
+      "error_logs": {
+        "scope": "company",
+        "fields": [
+          "id",
+          "company_id",
+          "code",
+          "message",
+          "occurred_at",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "source_of_truth": "device_runtime_or_server_events",
+        "transport": "not_generic_push",
+        "first_server_adoption": false,
+        "server_backup": false,
+        "conflict_policy": "local_or_server_generated",
+        "security_note": "server_enforce_tenant_and_ownership"
+      },
+      "calendar_blocks": {
+        "scope": "company",
+        "fields": [
+          "id",
+          "company_id",
+          "block_date",
+          "kind",
+          "title",
+          "version",
+          "created_at",
+          "updated_at",
+          "pattern_json"
+        ],
+        "source_of_truth": "local_during_offline_server_after_ack",
+        "transport": "push_pull_after_backend",
+        "first_server_adoption": true,
+        "server_backup": true,
+        "conflict_policy": "optimistic_version_manual_on_divergence",
+        "security_note": "server_enforce_tenant_and_ownership",
+        "local_revision_field": "local_version (IndexedDB only; separate from server version)"
+      },
+      "sms_approvals": {
+        "scope": "company",
+        "fields": [
+          "id",
+          "company_id",
+          "booking_id",
+          "alert_rule_id",
+          "requested_by_member_id",
+          "scheduled_at",
+          "status",
+          "approved_at",
+          "idempotency_key",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "source_of_truth": "local_during_offline_server_after_ack",
+        "transport": "push_pull_after_backend",
+        "first_server_adoption": true,
+        "server_backup": true,
+        "conflict_policy": "optimistic_version_manual_on_divergence",
+        "security_note": "server_enforce_tenant_and_ownership"
+      },
+      "notification_jobs": {
+        "scope": "company",
+        "fields": [
+          "id",
+          "company_id",
+          "event_code",
+          "scheduled_at",
+          "status",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "source_of_truth": "device_runtime_or_server_events",
+        "transport": "not_generic_push",
+        "first_server_adoption": false,
+        "server_backup": false,
+        "conflict_policy": "local_or_server_generated",
+        "security_note": "server_enforce_tenant_and_ownership"
+      }
+    },
+    "runtime_stores": {
+      "sync_queue": "device_internal_never_regular_api_push",
+      "entity_tombstones": "device_internal_never_regular_api_push",
+      "local_meta": "device_internal_never_regular_api_push",
+      "outbox": "device_internal_never_regular_api_push",
+      "snapshots": "device_internal_never_regular_api_push"
+    },
+    "blocking_gaps": [
+      "cashbox_controls immutable API missing",
+      "sms_messages server send/status API missing",
+      "company backup server scheduler not deployed",
+      "server authenticated provisioning and migrations not deployed",
+      "media server upload missing"
+    ],
+    "non_destructive_updates_only": true
+  },
+  "server_acceptance_tests_v1": {
+    "status": "SPECIFICATION_ONLY_NOT_RUN_ON_LARAVEL",
+    "mandatory_tests": [
+      {
+        "id": "T01",
+        "scenario": "unauthenticated_push",
+        "expected": "401_and_no_write"
+      },
+      {
+        "id": "T02",
+        "scenario": "cross_company_customer_or_booking",
+        "expected": "403_or_404_and_no_data_leak"
+      },
+      {
+        "id": "T03",
+        "scenario": "same_op_id_retried",
+        "expected": "same_ack_without_second_payment"
+      },
+      {
+        "id": "T04",
+        "scenario": "stale_base_version",
+        "expected": "409_and_local_pending_preserved"
+      },
+      {
+        "id": "T05",
+        "scenario": "offline_booking_and_first_payment",
+        "expected": "atomic_server_commit_and_totals_equal"
+      },
+      {
+        "id": "T06",
+        "scenario": "same_slot_two_devices",
+        "expected": "only_one_confirmed_per_exclusivity_policy"
+      },
+      {
+        "id": "T07",
+        "scenario": "closed_cashbox_period_posting",
+        "expected": "reject_or_authorized_reconciliation_not_silent_write"
+      },
+      {
+        "id": "T08",
+        "scenario": "bootstrap_with_local_unacknowledged_changes",
+        "expected": "never_prune_unsent_rows"
+      },
+      {
+        "id": "T09",
+        "scenario": "restore_existing_records",
+        "expected": "never_enqueue_or_double_upload_restore_only"
+      },
+      {
+        "id": "T10",
+        "scenario": "restored_local_only_record",
+        "expected": "explicit_adoption_procedure_and_idempotency"
+      },
+      {
+        "id": "T11",
+        "scenario": "backup_plan_quota_exceeded",
+        "expected": "reject_before_storing_and_preserve_existing_5"
+      },
+      {
+        "id": "T12",
+        "scenario": "encrypted_backup_wrong_company_or_tampered",
+        "expected": "no_restore_no_change"
+      },
+      {
+        "id": "T13",
+        "scenario": "settings_and_packages_pull_on_second_device",
+        "expected": "same_company_versions_and_prices"
+      },
+      {
+        "id": "T14",
+        "scenario": "session_revoked",
+        "expected": "no_server_writes_after_revocation"
+      },
+      {
+        "id": "T15",
+        "scenario": "scheduled_backup_with_device_offline",
+        "expected": "backup_contains_only_confirmed_server_data_and_reports_sync_lag"
+      },
+      {
+        "id": "T16",
+        "scenario": "repeated_pull_cursor",
+        "expected": "no_duplicates_and_monotonic_cursor"
+      }
+    ],
+    "time_policy": {
+      "server_times": "UTC with microseconds where supported",
+      "client_times": "non_authoritative_audit_metadata",
+      "ordering": "server sequence and server_version not device clock"
+    },
+    "deployment_gate": "No auto backup or sync enabled until migrations+endpoint tests+recovery drills pass"
+  },
+  "onboarding_v4": {
+    "state": "DESIGNED_NOT_DEPLOYED",
+    "server_required": true,
+    "local_demo_allowed_only_until_backend_connected": true,
+    "first_account_requires_authenticated_laravel_and_internet": true,
+    "phone_lookup": "POST /api/v1/auth/lookup",
+    "otp_send": "POST /api/v1/auth/otp/send",
+    "otp_verify": "POST /api/v1/auth/otp/verify",
+    "otp_ttl_seconds": 600,
+    "otp_resend_policy": "deny while outstanding unconsumed OTP valid; allow after expiry or consumption; per phone purpose",
+    "password_lockout": {
+      "failed_attempts": 5,
+      "lock_seconds": 600,
+      "server_atomic_counter": true
+    },
+    "register": "POST /api/v1/auth/register-workspace",
+    "single_submission": true,
+    "registration_request_id": "UUID idempotency key stable over retries",
+    "password": "one chosen password field, server uses Argon2id, never export plaintext to IndexedDB",
+    "single_mysql_transaction": [
+      "users",
+      "companies",
+      "company_settings",
+      "booking_packages",
+      "booking_types",
+      "alert_rules",
+      "sms_templates",
+      "company_subscriptions",
+      "cashbox",
+      "account_devices primary",
+      "onboarding_events"
+    ],
+    "logo": "upload to secure temporary object storage before commit; confirm object ownership in transaction; compensate orphan on failure",
+    "company_defaults": {
+      "status": "active",
+      "requires_admin_approval": false,
+      "short_code": "5 uppercase chars unique with DB constraint and retry; canonical UUID unchanged",
+      "season_enabled": true,
+      "sync_mode": "automatic",
+      "message_dispatch": "manual",
+      "plan": "BASIC"
+    },
+    "packages": "five canonical slots retain active/hidden selection exactly",
+    "client_bootstrap": "commit to server first; verify manifest+batch and atomically hydrate IndexedDB; do not erase user edits",
+    "device": "first verified device primary assigned once on server transaction; future devices secondary until authorized transfer",
+    "sessions": {
+      "remember_days": 30,
+      "refresh_rotating": true,
+      "revocation": true
+    },
+    "all_plans_sync_enabled": true,
+    "transport": "HTTPS REST only after real server authentication",
+    "no_css_changes_on_server_cutover": true,
+    "preserve_existing_ui_and_css": true,
+    "missing_server_behavior": "reject production registration clearly; never show server-created success",
+    "audit": "log activation, registration, primary assignment, attempts, sync commands without OTP or password secrets"
+  }
+}

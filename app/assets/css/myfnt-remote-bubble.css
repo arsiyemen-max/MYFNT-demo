@@ -1,0 +1,25 @@
+/* RC235: a shared visual position above application windows; native dialog placement is handled by JS. */
+#mfRemoteActivityBubble[hidden]{display:none!important}
+#mfRemoteActivityBubble,#toast.toast{--mf-event:#2457a7;--mf-toast-bg:#fff;--mf-toast-fg:#211a25;position:fixed;inset-inline:12px;top:calc(12px + env(safe-area-inset-top,0px))!important;bottom:auto!important;left:12px;right:12px;max-width:440px!important;width:auto;min-width:0!important;margin:0 auto;z-index:2147483647;box-sizing:border-box;display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:16px;background:var(--mf-toast-bg);color:var(--mf-toast-fg);border:1px solid color-mix(in srgb,var(--mf-event) 30%,transparent);border-inline-start:4px solid var(--mf-event);box-shadow:0 8px 22px #17102326!important;direction:rtl;line-height:1.55;font-size:13px!important;text-align:start;overflow-wrap:anywhere}
+#toast.toast{translate:none;transform:none!important;pointer-events:none;transition:opacity 100ms ease;opacity:0}
+#toast.toast.is-show{opacity:1;translate:none}
+#mfRemoteActivityBubble{animation:mfLatestActivity 120ms ease-out;pointer-events:none}
+#mfRemoteActivityBubble[data-tone=green],#toast.toast--success{--mf-event:#127749}
+#mfRemoteActivityBubble[data-tone=red],#toast.toast--error{--mf-event:#b52d40}
+#mfRemoteActivityBubble[data-tone=amber],#toast.toast--warning{--mf-event:#925900}
+#mfRemoteActivityBubble[data-tone=violet]{--mf-event:#7042b0}
+#mfRemoteActivityBubble .mf-remote-bubble-icon,#toast.toast>i{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:12px;background:color-mix(in srgb,var(--mf-event) 12%,transparent);color:var(--mf-event);font-size:16px}
+#mfRemoteActivityBubble .mf-remote-bubble-label,#toast.toast>span{min-width:0;flex:1;overflow-wrap:anywhere}
+#mfRemoteActivityBubble strong,#mfRemoteActivityBubble small{display:block}#mfRemoteActivityBubble strong{font-weight:750;line-height:1.55}#mfRemoteActivityBubble small{color:inherit;opacity:.85;font-size:12px;margin-top:3px;line-height:1.55}
+#mfRemoteActivityBubble button{pointer-events:auto;border:0;background:transparent;color:inherit;font-size:22px;width:36px;height:36px;flex:none;border-radius:10px;cursor:pointer;touch-action:manipulation}
+#mfRemoteActivityBubble button:focus-visible{outline:2px solid var(--mf-event);outline-offset:2px}
+[data-theme="dark"] #mfRemoteActivityBubble,[data-theme="dark"] #toast.toast{--mf-toast-bg:#211b24;--mf-toast-fg:#f7edf4;--mf-event:#9bc1ff}
+[data-theme="dark"] #mfRemoteActivityBubble[data-tone=green],[data-theme="dark"] #toast.toast--success{--mf-event:#6fe0ad}
+[data-theme="dark"] #mfRemoteActivityBubble[data-tone=red],[data-theme="dark"] #toast.toast--error{--mf-event:#ff9ba5}
+[data-theme="dark"] #mfRemoteActivityBubble[data-tone=amber],[data-theme="dark"] #toast.toast--warning{--mf-event:#ffd088}
+[data-theme="dark"] #mfRemoteActivityBubble[data-tone=violet]{--mf-event:#d0b1ff}
+body:has(#mfRemoteActivityBubble:not([hidden]),#toast.is-show) .mf-activity-tip{visibility:hidden;pointer-events:none}
+@keyframes mfLatestActivity{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#mfRemoteActivityBubble{animation:none}#toast.toast{transition:none}}
+
+#mfRemoteActivityBubble .mf-activity-reference{font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:.25px;align-self:flex-start;unicode-bidi:isolate}

@@ -1,0 +1,70 @@
+/* تحديث 2.15.46: قواعد موضعية، دون تغيير النظام البصري العام */
+#mfFloatingValidation{position:fixed;top:calc(env(safe-area-inset-top,0px) + 65px);left:50%;transform:translate(-50%,-12px);opacity:0;pointer-events:none;z-index:2147483000;background:var(--surface,#fff);border:1px solid var(--primary,#c4014d);border-inline-start:5px solid var(--primary,#c4014d);color:var(--text-strong,#25202a);border-radius:14px;box-shadow:0 12px 35px #0003;padding:12px 18px;max-width:min(94vw,430px);width:max-content;text-align:center;transition:transform .18s ease,opacity .18s ease;font-size:13px;font-weight:800}
+#mfFloatingValidation.is-visible{opacity:1;transform:translate(-50%,0)}
+#bookingForm .date-control>input{font-size:16px!important;min-height:43px!important;height:43px!important}
+#bookingForm .date-summary{display:flex;align-items:center;justify-content:center;margin-top:5px}
+#bookingForm .date-summary #dateWeekday{display:none!important}
+#bookingForm #dateHijri{font-size:14px;font-weight:900;color:var(--primary,#c4014d);letter-spacing:.05px;background:var(--primary-soft,#fff0f6);border:1px solid color-mix(in srgb,var(--primary,#c4014d) 22%,transparent);padding:6px 12px;border-radius:12px;display:inline-block}
+#bookingForm .field__label--package{display:flex;justify-content:space-between;align-items:center;width:100%}
+#bookingForm .mf-package-settings-link{margin-inline-start:auto;margin-inline-end:0;flex:none}
+#bookingForm .remaining-actions{display:flex;gap:5px;align-items:center}
+#bookingForm .remaining-action{display:inline-flex;gap:4px;align-items:center;justify-content:center;padding-inline:8px;min-width:0;white-space:nowrap}
+#bookingForm .remaining-action span{font-size:10px;font-weight:800}
+#bookingForm .oz-draft-adjustment{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#bookingForm .oz-draft-adjustment button{border:1px solid var(--border,#ddd);border-radius:8px;background:var(--surface,#fff);color:var(--text-strong,#333);padding:4px 7px;font-size:11px;cursor:pointer}
+#bookingForm .mf-address-control{display:flex;align-items:center;border:1px solid var(--border,#ddd);border-radius:13px;overflow:hidden;background:var(--surface,#fff)}
+#bookingForm .mf-address-control input{flex:1;min-width:0;border:0!important;box-shadow:none!important}
+#bookingForm .mf-address-control button{flex:none;border:0;border-inline-start:1px solid var(--border,#ddd);background:transparent;color:var(--primary,#c4014d);width:40px;min-height:42px;cursor:pointer}
+.mf-place-panel{display:flex;flex-direction:column;gap:12px}.mf-address-tabs{display:flex;gap:8px}.mf-address-tabs button{flex:1;border:1px solid var(--border,#ddd);background:var(--surface,#fff);color:var(--text-strong,#333);border-radius:12px;padding:11px 6px}.mf-address-tabs button.is-active{border-color:var(--primary,#c4014d);color:var(--primary,#c4014d);font-weight:900}.mf-place-panel input{min-height:44px;padding:10px;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--surface,#fff);color:var(--text-strong,#333)}.mf-place-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:auto;max-height:55dvh}.mf-place-choice{padding:12px 6px;min-width:0;overflow-wrap:anywhere;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--surface,#fff);color:var(--text-strong,#333);font:inherit;font-size:12px;cursor:pointer}
+/* الفاتورة: صفان في العرض، وتمدد العناصر وفق أهمية النص، والطباعة تحافظ على سلامة المحتوى. */
+#invoiceWindow .invoice-sheet{max-width:100%;padding:clamp(11px,2vw,21px)}
+#invoiceWindow .invoice-heading{padding-bottom:10px;gap:10px}
+#invoiceWindow .invoice-heading h2{font-size:clamp(19px,3vw,26px)}
+#invoiceWindow .invoice-band{margin:10px 0;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#invoiceWindow .invoice-band>div{padding:9px 11px;min-width:0}
+#invoiceWindow .invoice-section-title{margin-top:9px;padding:5px 0}
+#invoiceWindow .invoice-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 9px}
+#invoiceWindow .invoice-detail{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;min-height:43px;padding:7px 10px;background:#fbf5f8;border:1px solid #f1dce4;border-radius:10px}
+#invoiceWindow .invoice-detail b{text-align:start;font-size:13px}
+#invoiceWindow .invoice-footer{margin-top:12px;padding-top:10px}
+#receiptWindow .oz-receipt-page{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#receiptWindow .oz-receipt-page .field{min-width:0;grid-column:span 1}
+#receiptWindow .oz-receipt-page .mf-receipt-wide{grid-column:1/-1}
+@media(max-width:430px){#receiptWindow .oz-receipt-page .field{grid-column:span 1!important}#receiptWindow .oz-receipt-page .field input,#receiptWindow .oz-receipt-page .field select{min-width:0}#bookingForm .remaining-action span{font-size:9px}#invoiceWindow .invoice-details{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{#invoiceWindow .invoice-sheet{padding:8mm!important;box-shadow:none!important}#invoiceWindow .invoice-details{grid-template-columns:repeat(2,minmax(0,1fr))!important}#mfFloatingValidation{display:none!important}}
+@media(prefers-reduced-motion:reduce){#mfFloatingValidation{transition:none}}
+/* نموذج السند الحقيقي داخل صفحة السند */
+#receiptWindow #receiptForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-content:start}
+#receiptWindow #receiptForm>.mf-receipt-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px;min-width:0}
+#receiptWindow #receiptForm>.mf-receipt-row>*{min-width:0}
+#receiptWindow #receiptForm>.mf-receipt-wide{grid-column:1/-1}
+#receiptWindow #receiptForm .field{grid-column:span 1!important}
+@media(max-width:430px){#receiptWindow #receiptForm{gap:6px}#receiptWindow #receiptForm>.mf-receipt-row{gap:6px}#receiptWindow #receiptForm .field__label{font-size:11px}}
+
+/* 2.15.47: محاذاة هجري RTL بحجم قريب من حقل الميلادي */
+#bookingForm .date-summary{justify-content:flex-start!important;direction:rtl;width:100%;margin-top:4px}
+#bookingForm #dateHijri{font-size:12.5px!important;font-weight:800;line-height:1.4;padding:5px 9px;max-width:100%;text-align:right;align-self:flex-start;white-space:normal}
+/* أزرار عنوان المناسبة: أيقونات SVG المحلية، والحفاظ على استقرار قياس الحقل */
+#bookingForm .mf-address-control{direction:rtl}
+#bookingForm .mf-address-control button{display:inline-grid;place-items:center;flex:0 0 42px;width:42px;min-width:42px;height:43px;padding:0;line-height:1;touch-action:manipulation}
+#bookingForm .mf-address-control button svg,#bookingForm .mf-address-control button i{width:18px;height:18px;font-size:17px;display:block}
+#bookingForm .mf-address-control button:focus-visible{outline:2px solid var(--primary,#c4014d);outline-offset:-3px}
+/* صف الخصم والإضافة: ترتيب RTL متناسق ومنع مزاحمة عنوان المتبقي */
+#bookingForm .field__label--actions{display:flex;align-items:center;justify-content:space-between;gap:8px;direction:rtl;flex-wrap:wrap}
+#bookingForm .field__label--actions>span:first-child{display:inline-flex;align-items:center;gap:5px;flex:none}
+#bookingForm .remaining-actions{display:inline-flex;align-items:center;justify-content:flex-end;gap:7px;direction:rtl;min-width:0;margin-inline-start:auto;flex-wrap:wrap}
+#bookingForm .remaining-action{display:inline-flex;align-items:center;justify-content:center;flex-direction:row;direction:rtl;gap:6px;min-height:32px;padding:5px 9px;border-radius:9px;white-space:nowrap;line-height:1.2}
+#bookingForm .remaining-action i,#bookingForm .remaining-action svg{flex:none;font-size:13px;width:14px;height:14px}
+#bookingForm .remaining-action span{font-size:11px;font-weight:800;line-height:1.25}
+@media(max-width:360px){#bookingForm .remaining-actions{gap:5px}#bookingForm .remaining-action{padding:5px 7px;gap:4px}#bookingForm .remaining-action span{font-size:10px}}
+/* حجب قوائم التحديد الأصلية عند الضغط المطوّل مع إبقاء التمرير العمودي */
+#calendarGrid,#calendarGrid .calendar-day,#calendarGrid .calendar-day *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none;touch-action:pan-y}
+
+/* 2.15.48: booking remaining action buttons — remove legacy fixed 28px width. */
+#bookingForm .field--remaining .field__label--actions{display:flex;direction:rtl;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;min-width:0}
+#bookingForm .field--remaining .field__label--actions>span:first-child{flex:0 0 auto;white-space:nowrap}
+#bookingForm .field--remaining .remaining-actions{display:flex;direction:rtl;align-items:center;justify-content:flex-start;flex:0 1 auto;width:auto;min-width:0;margin:0;gap:6px;flex-wrap:nowrap}
+#bookingForm .field--remaining .remaining-action{box-sizing:border-box;display:inline-flex;flex:0 0 auto;width:auto;height:auto;min-height:32px;min-width:0;align-items:center;justify-content:center;flex-direction:row;direction:rtl;gap:5px;padding:6px 9px;white-space:nowrap;line-height:1.2}
+#bookingForm .field--remaining .remaining-action span{display:inline;flex:0 0 auto;font-size:11px;line-height:1.2;white-space:nowrap}
+#bookingForm .field--remaining .remaining-action i{flex:0 0 auto}
+@media(max-width:360px){#bookingForm .field--remaining .field__label--actions{gap:4px}#bookingForm .field--remaining .remaining-actions{gap:4px}#bookingForm .field--remaining .remaining-action{padding:5px 6px;gap:3px}#bookingForm .field--remaining .remaining-action span{font-size:10px}}

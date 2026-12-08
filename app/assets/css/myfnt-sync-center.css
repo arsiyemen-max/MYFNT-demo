@@ -1,0 +1,80 @@
+/* RC28: lightweight and isolated from app global CSS. RTL/mobile-first. */
+#mfSyncCenterPanel{direction:rtl;display:grid;gap:12px;padding:12px 10px 36px;min-width:0}
+#mfSyncCenterPanel .mfsc-head h3{margin:0 0 4px;font-size:1.13rem}
+#mfSyncCenterPanel small,#mfSyncCenterPanel p{line-height:1.65}
+#mfSyncCenterPanel .mfsc-head small,#mfSyncCenterPanel .mfsc-note{opacity:.76;font-size:.79rem}
+#mfSyncCenterPanel .mfsc-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#mfSyncCenterPanel .mfsc-stats>div{border:1px solid var(--border);background:var(--surface-2);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+#mfSyncCenterPanel .mfsc-stats b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+#mfSyncCenterPanel .mfsc-stats small{font-size:.74rem;opacity:.77}
+#mfSyncCenterPanel .mfsc-actions{display:flex;flex-wrap:wrap;gap:7px}
+#mfSyncCenterPanel button{border:1px solid var(--border);border-radius:10px;cursor:pointer;max-width:100%;min-height:35px;padding:6px 11px;font:inherit;font-size:.79rem;background:var(--surface-2);color:inherit}
+#mfSyncCenterPanel button.primary-btn{background:var(--primary,#a6003f);border-color:transparent;color:#fff}
+#mfSyncCenterPanel button:disabled{opacity:.5;cursor:default}
+#mfSyncCenterPanel .mfsc-tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;max-width:100%}
+#mfSyncCenterPanel table{border-collapse:collapse;width:100%;min-width:570px;font-size:.76rem}
+#mfSyncCenterPanel th,#mfSyncCenterPanel td{text-align:right;padding:9px 7px;vertical-align:middle;border-bottom:1px solid var(--border-color,rgba(128,128,128,.17))}
+#mfSyncCenterPanel th{font-weight:700;background:rgba(128,128,128,.07);white-space:nowrap}
+#mfSyncCenterPanel td small{display:block;opacity:.7;font-size:.67rem}
+#mfSyncCenterPanel td button{min-height:28px;margin:2px 0 2px 4px;padding:3px 7px;font-size:.7rem}
+#mfSyncCenterPanel .mfsc-issue{font-weight:700;color:#cf5555}
+#mfSyncCenterPanel .mfsc-block{border:1px solid var(--border);padding:11px;border-radius:12px;display:grid;gap:9px}
+#mfSyncCenterPanel .mfsc-block h4{font-size:.95rem;margin:0}
+#mfSyncCenterPanel .mfsc-block label{font-size:.78rem}
+#mfSyncCenterPanel select{color:inherit;background:var(--surface-2);margin-inline-start:7px;padding:6px;border:1px solid var(--border);border-radius:8px}
+#mfSyncCenterPanel .mfsc-items{display:grid;gap:6px;max-height:330px;overflow-y:auto}
+#mfSyncCenterPanel .mfsc-item{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;background:rgba(128,128,128,.06);min-width:0}
+#mfSyncCenterPanel .mfsc-item span{min-width:0;overflow-wrap:anywhere}
+#mfSyncCenterPanel .mfsc-item small{display:block;opacity:.7;font-size:.7rem}
+#mfSyncCenterPanel .mfsc-status{border-top:1px solid var(--border-color,rgba(128,128,128,.2));padding-top:8px;min-height:30px}
+#mfSyncCenterPanel .mfsc-status[data-bad="1"]{color:#d34d4d}
+@media(min-width:580px){#mfSyncCenterPanel{padding:18px}#mfSyncCenterPanel .mfsc-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* RC107: تفاصيل تعارض قابلة للمراجعة بدون تمرير أفقي على الهاتف */
+#mfSyncCenterPanel .mfsc-recovery-item{display:grid;gap:7px;padding:11px;border:1px solid var(--border);border-radius:12px;min-width:0;background:var(--surface-2)}
+#mfSyncCenterPanel .mfsc-recovery-top{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;min-width:0}
+#mfSyncCenterPanel .mfsc-recovery-top small{direction:ltr;unicode-bidi:plaintext;overflow-wrap:anywhere}
+#mfSyncCenterPanel .mfsc-recovery-reason{margin:0;font-size:.81rem;overflow-wrap:anywhere}
+#mfSyncCenterPanel .mfsc-recovery-detail{display:grid;gap:8px;padding:10px;background:rgba(128,128,128,.055);border-radius:9px;font-size:.79rem;overflow-wrap:anywhere}
+#mfSyncCenterPanel .mfsc-recovery-detail code{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#mfSyncCenterPanel .mfsc-pick{display:inline-flex;align-items:center;gap:5px;font-size:.76rem}
+#mfSyncCenterPanel .mfsc-recovery-item[data-state="review_held"]{border-style:dashed}
+#mfSyncCenterPanel .mfsc-items{max-height:460px}
+
+/* RC140: cards replace the six-column comparison table; one natural window scroll. */
+#syncCenterWindow .window__body{min-width:0;max-width:100%;overflow-x:hidden}
+#mfSyncCenterPanel,#mfSyncCenterPanel *{box-sizing:border-box}
+#mfSyncCenterPanel{display:grid;grid-template-columns:minmax(0,1fr);max-width:100%;padding:12px clamp(8px,3vw,18px) 36px;overflow-wrap:anywhere}
+#mfSyncCenterPanel [hidden]{display:none!important}
+#mfSyncCenterPanel .mfsc-advanced{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+#mfSyncCenterPanel .mfsc-block{grid-template-columns:minmax(0,1fr);min-width:0;padding:12px;gap:12px;border-color:var(--border,rgba(128,128,128,.25));background:var(--surface,transparent)}
+#mfSyncCenterPanel .mfsc-block h4{font-size:1rem;line-height:1.5}
+#mfSyncCenterPanel .mfsc-note,#mfSyncCenterPanel p{margin:0;line-height:1.65}
+#mfSyncCenterPanel .mfsc-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));gap:8px;min-width:0}
+#mfSyncCenterPanel button{width:100%;min-width:0;min-height:44px;height:auto;white-space:normal;overflow-wrap:anywhere;font-size:.86rem;line-height:1.45;padding:9px 10px}
+#mfSyncCenterPanel .mfsc-pick{min-width:0;min-height:44px;line-height:1.45;align-items:center;justify-content:center}
+#mfSyncCenterPanel select{margin:0;width:100%;max-width:100%;min-width:0;min-height:44px;font:inherit;color:var(--text,inherit);background:var(--surface,transparent)}
+#mfSyncCenterPanel .mfsc-tablecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px;min-width:0}
+#mfSyncCenterPanel .mfsc-table-card{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;border:1px solid var(--border,rgba(128,128,128,.25));padding:12px;border-radius:12px;min-width:0;background:var(--surface,transparent)}
+#mfSyncCenterPanel .mfsc-table-card header{display:grid;gap:3px;min-width:0}
+#mfSyncCenterPanel .mfsc-table-card header small{font-size:.75rem;color:var(--text-2,inherit)}
+#mfSyncCenterPanel .mfsc-table-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;min-width:0}
+#mfSyncCenterPanel .mfsc-table-stat{display:grid;gap:4px;text-align:center;min-width:0;padding:8px 3px;border-radius:8px;background:rgba(128,128,128,.07)}
+#mfSyncCenterPanel .mfsc-table-stat small{font-size:.72rem;line-height:1.4}
+#mfSyncCenterPanel .mfsc-table-stat b{font-size:1rem;font-variant-numeric:tabular-nums;direction:ltr;overflow-wrap:anywhere}
+#mfSyncCenterPanel .mfsc-items{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;max-height:none;overflow:visible;min-width:0}
+#mfSyncCenterPanel .mfsc-item,#mfSyncCenterPanel .mfsc-recovery-item,#mfSyncCenterPanel .mfsc-recovery-detail{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#mfSyncCenterPanel .mfsc-recovery-top{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+#mfSyncCenterPanel .mfsc-recovery-detail code{word-break:break-all;white-space:normal}
+#mfSyncCenterPanel #mfscOperations{scroll-margin-top:12px}
+#mfSyncCenterPanel .mfsc-status:empty{display:none}
+@media(max-width:360px){#mfSyncCenterPanel .mfsc-table-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* RC148: compact explicit group resolution. */
+#mfSyncCenterPanel .mfsc-recovery-detail label{display:flex;flex-direction:column;gap:5px;margin-block:8px;font-size:13px}#mfSyncCenterPanel .mfsc-recovery-detail input,#mfSyncCenterPanel .mfsc-recovery-detail select{width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--border,#c8cad1);border-radius:12px;background:var(--surface-2);color:var(--text);font:inherit}#mfSyncCenterPanel .mfsc-danger{color:#bb294d;border-color:#bb294d}#mfSyncCenterPanel .mfsc-recovery-detail .mfsc-actions{flex-wrap:wrap}#mfSyncCenterPanel .mfsc-recovery-detail small{display:block;line-height:1.6}
+
+#mfSyncCenterPanel{color:var(--text)}
+#mfSyncCenterPanel .mfsc-danger{color:var(--danger);border-color:var(--border)}
+#mfSyncCenterPanel .mfsc-issue,#mfSyncCenterPanel .mfsc-status[data-bad="1"]{color:var(--danger)}
+#mfSyncCenterPanel details.mfsc-tools>summary{cursor:pointer;font-weight:700;padding:9px 0;color:var(--text-strong)}
+#mfSyncCenterPanel details.mfsc-tools[open]>summary{margin-bottom:8px}

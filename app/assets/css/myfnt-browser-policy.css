@@ -1,0 +1,22 @@
+/* MYFNT RC91 — browser compatibility; non-destructive styling only.
+ * iOS Safari can zoom inputs smaller than 16px and uses display safe-area insets.
+ * Never set user-scalable=no, disable pinch zoom, or use 100vh as a mandatory
+ * fixed height for dialogs while the software keyboard is open.
+ * No changes to sync events, IndexedDB, authentication, or financial calculation.
+ */
+@supports (padding: max(0px)) {
+  .app-header { padding-top: max(0px, env(safe-area-inset-top, 0px)); }
+  .window__body, .modal-stack, .sidebar { padding-bottom: max(0px, env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 760px) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select, textarea { font-size: max(16px, 1em); }
+}
+@supports (height: 100dvh) {
+  .window, [role="dialog"] { max-height: 100dvh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+/* Safari text autosizing should not expand table controls unexpectedly. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

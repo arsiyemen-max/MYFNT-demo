@@ -1,0 +1,34 @@
+/* Identity: one-row layout, stable deposit hint and accessible camera */
+.mf-identity-row{display:grid;grid-template-columns:auto minmax(0,1fr) 40px;gap:7px;align-items:center;min-width:0}
+.mf-identity-types{display:flex;border:1px solid var(--border);border-radius:11px;padding:3px;gap:3px;background:var(--surface-2,var(--surface))}
+.mf-identity-types button{background:transparent;border:0;color:var(--text-strong);border-radius:8px;padding:9px 10px;font:inherit;font-size:12px;white-space:nowrap}
+.mf-identity-types button.is-active{background:var(--primary);color:white}
+.mf-identity-row input{min-width:0;width:100%;box-sizing:border-box;text-align:left}
+.mf-identity-scan{height:40px;width:40px;display:grid;place-items:center;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--primary)}
+.mf-identity-note{font-size:11px;color:var(--muted);line-height:1.5}
+.mf-deposit-fixed{display:block;min-height:2.6em;line-height:1.3;overflow-wrap:anywhere;contain:layout}
+.mf-idscan[hidden]{display:none!important}.mf-idscan{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.9);display:flex;flex-direction:column;gap:14px;padding:calc(20px + env(safe-area-inset-top)) 16px;align-items:center;color:white}
+.mf-idscan video{width:100%;max-height:65vh;object-fit:contain;border-radius:16px}.mf-idscan button{border:0;border-radius:12px;min-height:44px;padding:10px 22px;background:#fff;color:#222}
+@media(max-width:370px){.mf-identity-types button{padding:8px 5px}.mf-identity-row{gap:4px}}
+
+/* 2.14.48: consistent form density and theme-safe controls. */
+.mf-identity-types button:focus-visible,.mf-identity-scan:focus-visible,.mf-identity-row input:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.mf-identity-types button.is-active{box-shadow:0 1px 6px rgba(0,0,0,.12)}
+.mf-identity-row input{min-height:42px;border-radius:11px}
+.mf-identity-note{display:block;min-height:1.4em;overflow-wrap:anywhere}
+.mf-backup-secret{display:grid;gap:7px;padding:13px;margin:12px 0;border:1px solid var(--border);background:var(--surface-2,var(--surface));border-radius:14px;min-width:0}
+.mf-backup-secret label,.mf-backup-restore-pass{font-size:13px;font-weight:600;color:var(--text-strong);display:grid;gap:7px}
+.mf-backup-secret label span,.mf-backup-secret small{font-weight:400;color:var(--text-2,var(--muted));font-size:11px}
+.mf-backup-secret input,.mf-backup-restore-pass input{min-width:0;width:100%;box-sizing:border-box;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text-strong);min-height:44px;padding:10px 12px;font:inherit;direction:ltr}
+.mf-backup-secret input:focus-visible,.mf-backup-restore-pass input:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+.mf-backup-restore-pass{margin:12px 0}
+@media(max-width:370px){.mf-identity-row{grid-template-columns:auto minmax(0,1fr) 38px}.mf-identity-types button{padding-inline:5px;font-size:11px}}
+
+/* RC34: معاينة هوية صافية؛ لا طبقة سوداء فوق صورة الكاميرا. */
+.mf-idscan{background:var(--mf-surface,#171820);background:color-mix(in srgb,var(--mf-surface,#171820) 94%,#000);z-index:20500;justify-content:center;box-sizing:border-box}
+.mf-idscan-view{position:relative;width:min(100%,600px);height:min(52dvh,430px);min-height:200px;background:#08090d;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.18)}
+.mf-idscan-view video{display:block;width:100%;height:100%;max-height:none;object-fit:cover;filter:none;opacity:1;border-radius:0;background:#08090d}
+.mf-idscan-target{position:absolute;pointer-events:none;inset:18% 9%;border:2px solid rgba(255,255,255,.8);border-radius:12px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.mf-idscan-tip{font-size:13px;text-align:center;margin:0;color:inherit}
+@supports not (height:1dvh){.mf-idscan-view{height:min(52vh,430px)}}
+@media (prefers-color-scheme:light){.mf-idscan{background:#f5f2f4;color:#201721}.mf-idscan button{background:#fff;color:#201721}}

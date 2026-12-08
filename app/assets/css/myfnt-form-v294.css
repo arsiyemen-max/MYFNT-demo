@@ -1,0 +1,74 @@
+/* Myfnt V2.9.4 — ergonomic form, predictable single tap, restrained visual focus. */
+#bookingWindow,#receiptWindow{isolation:isolate}
+/* A deferred install suggestion must never cover a booking, payment, or settings modal. */
+body.has-window #installBanner{display:none!important}
+body:has(#bookingWindow.is-open) #app,body:has(#receiptWindow.is-open) #app{
+  filter:blur(3px) saturate(.8);opacity:.83;pointer-events:none;
+}
+#bookingWindow .window__header--booking .mf-booking-settings-button{grid-column:3;grid-row:1;width:42px;height:42px;touch-action:manipulation}
+#bookingWindow .window__header--booking>div{grid-column:2;grid-row:1;min-width:0}
+#bookingWindow .window__header--booking>[data-window-close]{grid-column:1;grid-row:1}
+.mf-booking-settings-button{background:color-mix(in srgb,var(--primary) 9%,var(--surface));color:var(--primary)}
+.mf-booking-settings-button:active{transform:scale(.96)}
+/* Booking date control is owned here; legacy date-layout patches were removed from app.css. */
+#bookingForm .date-control{display:grid!important;grid-template-columns:minmax(0,1fr) repeat(var(--mf-visible-date-actions,3),44px);align-items:center;gap:5px;min-width:0}
+#bookingForm .date-control>input{grid-column:1;width:100%!important;min-width:0;max-width:none;min-height:45px;font-size:15px}
+#bookingForm .date-control>.mini-icon-btn{width:44px!important;min-width:44px;max-width:44px;height:45px;min-height:44px;display:grid;place-items:center;touch-action:manipulation}
+#bookingForm .date-control>button[hidden],#bookingForm .date-control>input[hidden]{display:none!important}
+#bookingForm .date-summary.mf-hijri-disabled{justify-content:flex-start}
+#bookingForm .booking-time-panel{padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);margin-top:8px}
+#bookingForm .booking-time-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#bookingForm .booking-time-fields label{display:grid;gap:5px;font-weight:700}
+#bookingForm .booking-time-fields input{min-width:0;width:100%;padding:9px;border-radius:9px;border:1px solid var(--border);background:var(--surface)}
+#bookingForm .booking-time-description{margin:9px 0 0;color:var(--text-2);font-size:12px}
+#bookingForm :is(.smart-chip,.booking-kind-chip,.mini-icon-btn,.remaining-action),
+#receiptWindow :is(button,.mf-choice),
+#menuWindow button,#bookingSettingsBtn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#bookingForm :is(.smart-chip,.booking-kind-chip){min-height:44px;padding:8px 12px}
+#calendarGrid .calendar-day{touch-action:pan-y;min-height:44px;user-select:none;-webkit-user-select:none;cursor:pointer}
+#calendarGrid .calendar-day>*{pointer-events:none}
+#calendarGrid .calendar-day:active{filter:brightness(.97)}
+#calendarGrid .calendar-day:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+#bookingForm [hidden],#bookingWindow [hidden],#receiptWindow [hidden],.mf-decision-overlay[hidden]{display:none!important}
+.mf-decision-overlay{position:fixed;inset:0;z-index:3100;display:grid;place-items:center;padding:16px;background:rgba(26,16,26,.46);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overscroll-behavior:contain}
+.mf-decision-card{width:min(100%,440px);max-height:min(85dvh,720px);overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:23px;padding:22px 18px;box-shadow:0 26px 90px #0003;text-align:center;color:var(--text)}
+.mf-decision-symbol{display:grid;place-items:center;margin:0 auto 8px;width:52px;height:52px;border-radius:17px;color:var(--primary);background:var(--primary-soft);font-size:24px}
+.mf-decision-card h2{font-size:17px;margin:8px 0;color:var(--text-strong)}
+.mf-decision-card p{font-size:12px;color:var(--text-2);line-height:1.9;margin:0 0 18px}
+.mf-decision-choices{display:grid;gap:9px;text-align:right;max-height:45dvh;overflow-y:auto}
+.mf-decision-choices button{min-height:65px;padding:10px;border:1px solid var(--border);border-radius:14px;display:flex;align-items:center;gap:12px;text-align:start;background:var(--surface-2);color:var(--text-strong);touch-action:manipulation}
+.mf-decision-choices button:active{border-color:var(--primary)}
+.mf-decision-choices button>i{margin-inline-start:auto;color:var(--primary)}
+.mf-decision-avatar{flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center}
+.mf-decision-main{display:grid;gap:2px;min-width:0}.mf-decision-main strong{font-size:13px}.mf-decision-main small{font-size:11px;color:var(--text-2)}
+.mf-decision-cancel{margin-top:17px;width:100%;min-height:45px}
+.mf-form-busy-overlay{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;pointer-events:auto;background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);text-align:center;color:var(--text-strong)}
+.mf-form-busy-overlay[hidden]{display:none!important}
+.mf-busy-orb{display:grid;place-items:center;width:76px;height:76px;border-radius:25px;background:var(--primary-soft);border:1px solid var(--primary-border);color:var(--primary);font-size:30px;box-shadow:0 8px 30px #0001}
+.mf-form-busy-overlay strong{font-size:16px}.mf-form-busy-overlay small{color:var(--text-2);font-size:12px}
+.mf-form-saving>.window__body{pointer-events:none;user-select:none}
+.mf-settings-note{font-size:11px;color:var(--text-2);margin:6px 0 13px;line-height:1.8}
+.mf-options-grid{gap:8px}
+.mf-company-season{padding:14px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2);display:grid;gap:13px}
+.mf-company-season-header{display:flex;gap:9px;align-items:center}.mf-company-season-header>i{color:var(--primary);font-size:20px}
+.mf-company-season-header>div{flex:1;min-width:0;display:grid;gap:3px}.mf-company-season-header strong{font-size:14px}.mf-company-season-header small{font-size:10px;color:var(--text-2)}
+.mf-switch{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;white-space:nowrap}
+.mf-company-season-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mf-company-season-grid>.field:first-child{grid-column:1/-1}
+.mf-company-season>small{font-size:10px;color:var(--text-2)}
+.mf-menu-group{margin:6px 7px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface)}
+.mf-menu-group>summary{display:flex;align-items:center;gap:12px;min-height:51px;padding:9px 13px;list-style:none;cursor:pointer;font-weight:800;color:var(--text-strong);touch-action:manipulation}
+.mf-menu-group>summary::-webkit-details-marker{display:none}.mf-menu-group>summary>i:first-child{width:22px;text-align:center;color:var(--primary)}
+.mf-menu-group>summary>span{flex:1}.mf-group-arrow{color:var(--muted);font-size:11px;transition:transform 150ms}
+.mf-menu-group[open] .mf-group-arrow{transform:rotate(180deg)}
+.mf-menu-group-body{border-top:1px solid var(--border);padding:6px}.mf-menu-group-body .menu-item{margin:1px 0;box-shadow:none;border:0;min-height:46px}
+@media(max-width:360px){#bookingForm .date-control{gap:3px;grid-template-columns:minmax(0,1fr) repeat(var(--mf-visible-date-actions,3),40px)}#bookingForm .date-control>.mini-icon-btn{width:40px!important;min-width:40px;max-width:40px}}
+@media(prefers-reduced-motion:reduce){.mf-busy-orb i{animation-duration:2s}}
+
+/* V2.9.5: form-only finishing touches. Do not affect cards or other windows. */
+#bookingForm .oz-money-words{font-size:.64rem!important;line-height:1.4!important}
+#bookingForm #packageChips .smart-chip{min-height:48px;padding:10px 16px;font-size:12px;gap:7px}
+#bookingForm #packageChips .smart-chip i{font-size:14px}
+#bookingForm #bookingPricingHint[hidden]{display:none!important}
+#bookingCustomerDecisionCreate{width:100%;margin-top:13px;min-height:49px;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:13px;background:var(--primary-soft);border:1px solid var(--primary-border);color:var(--primary);font:inherit;font-size:12px;font-weight:850;touch-action:manipulation}
+#bookingCustomerDecisionCreate:active{transform:scale(.99)}
+#bookingCustomerDecisionCreate:focus-visible{outline:2px solid var(--primary);outline-offset:2px}

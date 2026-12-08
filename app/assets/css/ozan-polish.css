@@ -1,0 +1,29 @@
+/* OZAN V2.0.5 — ملحق اللمسات المرئية. يعتمد على ألوان التطبيق في الوضعين. */
+.oz-money-words{font-size:.69rem!important;line-height:1.35!important;margin-top:1px!important;font-weight:500!important;letter-spacing:0;}
+.oz-money-words[hidden],.oz-address-field[hidden],.oz-draft-adjustments[hidden],.oz-system-overlay[hidden]{display:none!important;}
+.oz-address-field{margin-block:1px 5px;animation:oz-fade-in .18s ease both;}
+.oz-address-field input{background:var(--surface,#fff);color:var(--text-strong,#222);}
+.oz-preview-row{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:6px!important;min-width:0;padding:11px 12px!important;border-radius:13px;}
+.oz-preview-row__label{display:flex!important;align-items:center!important;justify-content:flex-start;gap:6px;width:100%;font-size:.73rem;font-weight:700;color:var(--text-2,#667085);line-height:1.3;}
+.oz-preview-row__label i{display:grid;place-items:center;width:22px;height:22px;flex:0 0 22px;border-radius:7px;color:var(--primary,#c4014d);background:var(--primary-soft,#fbe7ee);font-size:10px;}
+.oz-preview-row strong{display:block!important;width:100%;line-height:1.55!important;min-width:0;overflow-wrap:anywhere;color:var(--text-strong,#222);font-size:.82rem;}
+.oz-adjustment-reasons,.oz-draft-adjustments{border:1px solid var(--border,#e9dfe4);background:var(--surface,#fff);border-radius:14px;padding:10px 11px;margin-top:10px;box-shadow:0 3px 14px #22041107;}
+.oz-adjustment-reasons h3{font-size:12px;display:flex;gap:7px;align-items:center;margin:1px 0 7px;color:var(--primary,#c4014d)}
+.oz-adjustment-line,.oz-draft-adjustment{display:flex;gap:7px;align-items:start;padding:7px 0;font-size:.74rem;line-height:1.6;border-top:1px solid var(--border,#e9dfe4);}
+.oz-adjustment-line:first-of-type,.oz-draft-adjustment:first-child{border-top:0;}.oz-adjustment-line>i,.oz-draft-adjustment>i{color:var(--primary,#c4014d);margin-top:3px}.oz-adjustment-line span,.oz-draft-adjustment span{flex:1;color:var(--text-strong,#222);overflow-wrap:anywhere}.oz-adjustment-line b,.oz-draft-adjustment b{white-space:nowrap;color:var(--primary,#c4014d)}
+.oz-system-dialog-open{overflow:hidden}.oz-system-overlay{position:fixed;inset:0;z-index:999999;background:rgba(10,10,18,.62);display:grid;place-items:center;padding:18px;backdrop-filter:blur(5px);}
+.oz-system-card{width:min(100%,400px);background:var(--surface,#fff);color:var(--text-strong,#222);border:1px solid var(--border,#ddd);border-radius:22px;padding:22px 18px 18px;box-shadow:0 24px 80px #0003;animation:oz-dialog-enter .18s cubic-bezier(.22,.8,.2,1);}
+.oz-system-icon{display:grid;place-items:center;color:#c17b0e;background:color-mix(in srgb,#e1a22a 14%,var(--surface,#fff));border-radius:14px;width:44px;height:44px;font-size:19px;margin-bottom:10px;}
+.oz-system-card h2{margin:0 0 8px;font-size:1.15rem}.oz-system-card p{white-space:pre-line;line-height:1.8;color:var(--text-2,#667085);font-size:.86rem;margin:0 0 22px;max-height:min(45vh,340px);overflow:auto;}
+.oz-system-actions{display:flex;gap:10px}.oz-system-actions>button{flex:1;min-height:43px;border-radius:12px}.oz-danger-button{background:#b42334!important;color:#fff!important;}
+[data-theme="dark"] .oz-system-card,[data-theme="dark"] .oz-adjustment-reasons,[data-theme="dark"] .oz-draft-adjustments{background:#201c22;border-color:#42313b;color:#f7edf0}
+[data-theme="dark"] .oz-preview-row__label i{background:#3b2630}
+[data-theme="dark"] .oz-address-field input{background:#211b23;color:#f8f3f5}
+@keyframes oz-dialog-enter{from{opacity:.4;transform:translateY(12px) scale(.975)}to{opacity:1;transform:none}}
+@keyframes oz-fade-in{from{opacity:.4;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.oz-system-card,.oz-address-field{animation:none}}
+@media(max-width:420px){.oz-system-card{border-radius:17px;padding:18px 14px}.oz-preview-row{padding:9px 10px!important}}
+
+.oz-receipt-adjustments{display:grid;gap:2px;border:1px solid var(--border,#ddd);border-radius:12px;padding:10px;background:var(--surface,#fff);font-size:.75rem}.oz-receipt-adjustments[hidden]{display:none!important}
+.oz-season-hint{display:flex;align-items:center;gap:7px;font-size:.76rem;line-height:1.6;padding:10px 12px;color:var(--text-2,#555);border-radius:12px;background:var(--primary-soft,#fbe8ee);grid-column:1/-1}.oz-season-hint i{color:var(--primary,#c4014d)}
+[data-theme="dark"] .oz-receipt-adjustments{background:#1e1a20;border-color:#48343f}

@@ -1,0 +1,435 @@
+/* Myfnt 2.5.0 mobile-first finance screens; follows original identity #C4014D. */
+.myfnt-page{padding:16px 14px 96px;display:flex;flex-direction:column;gap:14px;overflow:auto;}
+.myfnt-help{font-size:.84rem;line-height:1.85;color:var(--text-muted,#725d69);background:var(--surface,#fbf7f9);padding:12px 14px;border-radius:14px;border:1px solid #e9dde3;}
+.myfnt-warning{background:#fff0ed!important;border:2px solid #ad1745!important;color:#6a1030!important;font-size:.91rem;line-height:1.9;padding:12px 14px;border-radius:14px;margin:12px 0;white-space:normal;}
+.myfnt-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.myfnt-stat-grid section{min-width:0;padding:14px;background:var(--card-bg,#fff);border:1px solid #dfd2d8;border-radius:16px;box-shadow:0 2px 10px #20131a08;display:flex;flex-direction:column;gap:7px;}
+.myfnt-stat-grid section:first-child,.myfnt-stat-grid section:nth-child(2){grid-column:span 2;}
+.myfnt-stat-grid section>small{font-size:.8rem;color:var(--text-muted,#725d69);}
+.myfnt-stat-grid section div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-bottom:1px dashed #ddd;}
+.myfnt-stat-grid section strong{color:var(--primary,#C4014D);font-size:1.12rem;overflow-wrap:anywhere;}
+.myfnt-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;}
+.myfnt-toolbar button{grid-column:span 2;min-height:48px;}
+.myfnt-toolbar input,.myfnt-toolbar select,#myfntCustomerSearch,.myfnt-page input,.myfnt-page textarea{box-sizing:border-box;min-width:0;max-width:100%;border-radius:12px;border:1px solid #cfc3c9;padding:11px;background:var(--card-bg,#fff);color:var(--text-main,#20151b);font:inherit;}
+.myfnt-records{display:grid;gap:10px;}
+.myfnt-record{padding:14px;border-radius:16px;background:var(--card-bg,#fff);border:1px solid #ddd2d7;display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap;min-width:0;}
+.myfnt-record>div:first-child{display:flex;flex:1 1 180px;min-width:0;flex-direction:column;gap:4px;}
+.myfnt-record b,.myfnt-record strong{overflow-wrap:anywhere;}
+.myfnt-record small{color:var(--text-muted,#725d69);line-height:1.7;overflow-wrap:anywhere;}
+.myfnt-record strong{color:var(--primary,#C4014D);}
+.myfnt-record.is-void{opacity:.68;border-style:dashed;}
+.myfnt-record pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 monospace;background:#f4f1f2;padding:8px;border-radius:9px;}
+.myfnt-actions{display:flex;gap:7px;flex-wrap:wrap;width:100%;}
+.myfnt-actions button,.myfnt-record button,.myfnt-subrecord button,.myfnt-pager button{border:1px solid #C4014D;color:#C4014D;background:transparent;border-radius:11px;padding:8px 12px;min-height:38px;font:inherit;font-size:.82rem;font-weight:700;}
+.myfnt-actions .is-danger{color:#b00020;border-color:#b00020;}
+.myfnt-pager{display:flex;align-items:center;justify-content:center;gap:14px;}
+.myfnt-subrecord{border-bottom:1px solid #ddd;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 3px;line-height:1.6;}
+.myfnt-subrecord button{margin-inline-start:auto;}
+.myfnt-client-balance{padding:10px;border:1px solid #e1d5da;border-radius:10px;margin-bottom:8px;}
+.myfnt-offline-panel{border:1px solid #e2cbd4;border-radius:16px;padding:14px;margin-top:14px;display:grid;gap:10px;}
+.myfnt-offline-panel button{min-height:42px;}
+.myfnt-status-banner{display:none;position:sticky;top:0;z-index:9990;background:#fff1f4;color:#83133d;border:1px solid #efcbd8;padding:12px 15px;line-height:1.7;}
+.myfnt-status-banner.is-active{display:block;}
+@media(min-width:700px){.myfnt-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr));}.myfnt-stat-grid section:first-child,.myfnt-stat-grid section:nth-child(2){grid-column:span 1;}.myfnt-records{grid-template-columns:repeat(2,minmax(0,1fr));}}
+[data-theme="dark"] .myfnt-warning{background:#4b2030!important;color:#fff1f5!important;border-color:#e385a6!important;}
+[data-theme="dark"] .myfnt-help{background:#30272c;color:#e8dbe0;border-color:#59424e;}
+
+/* Receipt primitives shared by the current financial form. */
+.oz-receipt-page{padding:14px 14px 92px!important;max-width:100%;box-sizing:border-box;}
+.oz-receipt-hero{padding:15px 16px;background:linear-gradient(125deg,#fff2f6,#fff);border-radius:18px;border:1px solid #eed6df;display:flex;align-items:center;gap:12px;margin:0 0 12px;}
+.oz-receipt-hero strong{display:block;font-size:1.05rem;color:#6e1535;}
+.oz-receipt-hero small{display:block;margin-top:5px;line-height:1.6;color:#80566a;}
+.oz-receipt-page .field{min-width:0;max-width:100%;margin:0;}
+.oz-receipt-page .oz-receipt-summary{background:var(--card-bg,#fff);border:1px solid #e4d3dc;border-radius:16px;padding:13px;}
+.oz-receipt-page .oz-receipt-history{overflow-wrap:anywhere;font-size:.84rem;}
+.oz-receipt-page .oz-field-icon{display:flex;align-items:center;gap:8px;width:100%;}
+.oz-receipt-page input{min-width:0;width:100%;box-sizing:border-box;}
+.oz-receipt-page #receiptBookingResults{position:relative;z-index:2;max-height:210px;overflow:auto;border:1px solid #e4d1da;border-radius:11px;}
+@media(max-width:390px){.oz-receipt-page .field{grid-column:1/-1}}
+/* Myfnt 2.4 normalized local storage status */
+.myfnt-db-chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0;direction:ltr;justify-content:flex-end}
+.myfnt-db-chip{display:inline-flex;gap:6px;align-items:center;border:1px solid #d5c7cd;border-radius:16px;padding:5px 9px;background:rgba(196,1,77,.04);font-size:11px;direction:ltr}
+.myfnt-db-chip b{color:#C4014D;font-size:12px}
+.myfnt-local-panel-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.myfnt-local-panel-actions button{flex:1 1 150px}
+
+/* ── Myfnt 2.5: customer / finance surface. Theme-native, narrow-first, motion-conscious. ── */
+#myfntPaymentsWindow .window__body,#myfntCustomersWindow .window__body,
+#myfntCustomerDetailWindow .window__body{padding:12px 12px calc(100px + env(safe-area-inset-bottom));background:var(--bg)}
+#myfntPaymentsContent,#myfntCustomersContent,#myfntCustomerDetail{display:grid;gap:14px;max-width:1180px;width:100%;margin-inline:auto;min-width:0}
+.myfnt-page{--mf-main:var(--text-strong);--mf-sub:var(--text-2);--mf-card:var(--surface);--mf-line:var(--border);--mf-muted:var(--surface-2);color:var(--text)}
+.mf-page-head{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(120deg,#99083f,#C4014D 70%,#e14777);padding:20px 19px;border-radius:23px;color:#fff;box-shadow:0 12px 24px rgba(196,1,77,.19)}
+.mf-page-head::after{content:"";position:absolute;width:170px;height:170px;left:-48px;top:-100px;z-index:-1;border:1px solid #ffffff40;border-radius:50%;box-shadow:0 0 0 28px #ffffff0a,0 0 0 57px #ffffff0a}
+.mf-page-head h3{font-size:clamp(21px,5vw,28px);margin:7px 0 5px;line-height:1.4;color:#fff}
+.mf-page-head p{color:#fff9;font-size:12px;line-height:1.8;margin:0;max-width:50ch}
+.mf-kicker{display:flex;gap:7px;align-items:center;font-size:11px;font-weight:800;letter-spacing:.02em;color:inherit;opacity:.92}
+.mf-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;min-width:0}
+.mf-metric{min-width:0;min-height:108px;display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:19px;padding:12px;box-shadow:0 6px 18px rgba(35,13,25,.035),inset 0 1px 0 rgba(180,110,150,.05)}
+.mf-metric-top{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:var(--text-2)}
+.mf-metric-icon{display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border-radius:11px;background:var(--primary-soft);color:var(--primary);font-size:13px}
+.mf-metric--success .mf-metric-icon{color:var(--success);background:var(--success-soft)}
+.mf-metric--warning .mf-metric-icon{color:var(--warning);background:var(--warning-soft)}
+.mf-metric--danger .mf-metric-icon{color:var(--danger);background:var(--danger-soft)}
+.mf-metric-value{display:grid;gap:4px;color:var(--text-strong);font-size:21px;font-weight:850;line-height:1.5;min-width:0}
+.mf-metric-value>strong{font-size:24px;color:var(--primary)}
+.mf-metric>small{font-size:10px;color:var(--text-2);line-height:1.55}
+.myfnt-money-row{display:flex;justify-content:space-between;align-items:center;gap:4px;min-width:0;flex-wrap:wrap;border-bottom:1px dashed var(--border);padding-bottom:4px}
+.myfnt-money-row strong{overflow-wrap:anywhere;font-size:clamp(12px,3vw,19px);color:var(--text-strong)}
+.myfnt-money-row small{color:var(--text-2);font-size:10px}
+.mf-panel{min-width:0;display:grid;gap:13px;background:var(--surface);border:1px solid var(--border);border-radius:21px;padding:14px;box-shadow:0 9px 23px rgba(35,13,25,.035)}
+.mf-panel--filters{padding:13px 10px}
+.mf-panel-title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px;min-width:0}
+.mf-panel-title h4{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--text-strong);margin:0;line-height:1.7}
+.mf-panel-title h4 i{color:var(--primary)}
+.mf-panel-title .primary-btn{font-size:12px;min-height:39px}
+.mf-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+.mf-search{grid-column:1/-1;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;background:var(--surface-2);border:1px solid var(--border);border-radius:15px;color:var(--primary)}
+.mf-search:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px rgba(196,1,77,.08)}
+.mf-search input,.mf-field select{width:100%;min-width:0;min-height:45px;background:transparent!important;border:none!important;box-shadow:none!important;font-size:13px!important;color:var(--text-strong)!important}
+.mf-search input{outline:0}
+.mf-field{display:grid;gap:5px;font-size:10px;color:var(--text-2)}
+.mf-field select{padding:0 10px!important;border-radius:13px!important;background:var(--surface-2)!important;border:1px solid var(--border)!important}
+.mf-results-count{display:flex;align-items:center;gap:7px;color:var(--text-2);font-size:11px;line-height:1.6;padding:3px}
+.mf-results-count i{color:var(--primary)}
+.mf-records{grid-template-columns:1fr!important;gap:9px}
+.mf-record{display:grid!important;grid-template-columns:1fr;gap:12px!important;padding:13px!important;background:var(--surface-2)!important;border:1px solid var(--border)!important;box-shadow:none!important;min-width:0}
+.mf-record:hover{border-color:var(--primary-border)!important;box-shadow:0 7px 20px rgba(196,1,77,.055)!important}
+.mf-record-top{display:flex;align-items:center;gap:10px;min-width:0;width:100%}
+.mf-avatar{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid var(--primary-border);border-radius:15px;background:var(--primary-soft);color:var(--primary);font-size:17px}
+.mf-avatar--in{background:var(--success-soft);color:var(--success);border-color:transparent}
+.mf-avatar--out{background:var(--danger-soft);color:var(--danger);border-color:transparent}
+.mf-avatar--large{width:57px;height:57px;flex-basis:57px;font-size:23px;border-radius:20px}
+.mf-record-heading{flex:1 1 120px;min-width:0;display:grid;gap:4px}
+.mf-record-heading b{color:var(--text-strong);font-size:13px;font-weight:850;line-height:1.5}
+.mf-record-heading small{color:var(--text-2);font-size:11px;line-height:1.6}
+.mf-pill{display:inline-flex;justify-content:center;align-items:center;min-height:26px;padding:3px 9px;white-space:nowrap;border-radius:999px;font-size:10px;font-weight:850;background:var(--primary-soft);color:var(--primary)}
+.mf-pill--in{background:var(--success-soft);color:var(--success)}.mf-pill--out,.mf-pill--void{background:var(--danger-soft);color:var(--danger)}
+.mf-record-amount{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px;min-width:0;padding-block:5px}
+.mf-record-amount strong{font-size:clamp(17px,4.5vw,23px);color:var(--primary);font-weight:850}
+.mf-record-amount small{font-size:10px;overflow-wrap:anywhere;color:var(--text-2)}
+.mf-record-meta{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.mf-record-meta>span{display:inline-flex;align-items:center;gap:5px;max-width:100%;overflow-wrap:anywhere;font-size:10px;line-height:1.7;border-radius:9px;padding:4px 7px;background:var(--surface);color:var(--text-2);border:1px solid var(--border)}
+.mf-record-meta>span i{color:var(--primary)}
+.mf-record-meta .mf-tag{background:var(--primary-soft);color:var(--primary);border-color:var(--primary-border)}
+.mf-record .myfnt-actions{width:100%;gap:7px;border-top:1px solid var(--border);padding-top:12px}
+.mf-record .myfnt-actions button,.mf-client-item button{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:8px 10px;background:var(--surface);color:var(--primary);border:1px solid var(--primary-border);font-size:11px;border-radius:11px}
+.mf-record .myfnt-actions .is-danger{background:var(--danger-soft);border-color:var(--danger-soft);color:var(--danger)}
+.mf-record .myfnt-actions button:active,.mf-client-item button:active{transform:translateY(1px)}
+.mf-pages{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px;direction:rtl}
+.mf-pages button{width:33px;height:34px;display:grid;place-items:center;border-radius:11px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-strong);font-weight:750;font-size:12px}
+.mf-pages button[aria-current="page"]{background:var(--primary);color:#fff;border-color:var(--primary)}
+.mf-pages button:disabled{opacity:.35;cursor:not-allowed}
+.mf-pages>small{flex:1 0 100%;text-align:center;color:var(--text-2);font-size:11px;margin-top:3px}
+.mf-count{font-size:12px;color:var(--primary);font-weight:800;padding:5px 12px;border-radius:999px;background:var(--primary-soft)}
+.mf-customer-money{display:grid;gap:7px}
+.mf-client-ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 9px;padding:11px 12px;background:var(--surface);border:1px solid var(--border);border-radius:13px;font-size:11px;line-height:1.7}
+.mf-client-ledger>strong{grid-column:1/-1;color:var(--primary);font-size:12px}
+.mf-client-ledger span{color:var(--text-2);overflow-wrap:anywhere}
+.mf-client-ledger .mf-owed{color:var(--danger);font-weight:800}
+.mf-open-client{margin-inline-start:auto}
+.mf-empty{min-height:175px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--text-2);padding:26px 15px}
+.mf-empty i{display:grid;place-items:center;width:58px;height:58px;border-radius:20px;background:var(--primary-soft);color:var(--primary);font-size:23px}
+.mf-empty strong{color:var(--text-strong);font-size:15px}.mf-empty span{font-size:12px}
+.mf-footnote{font-size:10px;line-height:1.9;color:var(--text-2);text-align:center;margin:0}
+.mf-client-hero{display:flex;align-items:center;gap:12px;padding:19px;background:linear-gradient(125deg,var(--primary-soft),var(--surface));border:1px solid var(--primary-border);border-radius:21px}
+.mf-client-hero>div:last-child{min-width:0}.mf-client-hero h3{font-size:clamp(19px,5vw,26px);color:var(--text-strong);margin:3px 0}
+.mf-client-hero p{font-size:11px;color:var(--text-2);margin:5px 0 0}.mf-client-hero span{font-size:12px;color:var(--text-2);overflow-wrap:anywhere}
+.mf-client-balances{display:grid;grid-template-columns:1fr;gap:8px}
+.mf-client-list{display:grid;gap:8px}
+.mf-client-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px}
+.mf-client-item>div:first-child{flex:1 1 150px;min-width:0;display:grid;gap:6px;font-size:11px}
+.mf-client-item b{color:var(--text-strong);font-size:13px}
+.mf-client-item small,.mf-client-item span{font-size:11px;color:var(--text-2);line-height:1.7;overflow-wrap:anywhere}
+.mf-client-buttons{display:flex;gap:6px;flex-wrap:wrap}
+.mf-note-label{font-size:12px;font-weight:800;color:var(--text-strong)}
+#myfntCustomerNote{width:100%;min-height:80px;resize:vertical}
+#myfntCustomerSaveNote{justify-self:start}
+.mf-edit-context{padding:12px 14px;border:1px solid var(--primary-border);color:var(--text-strong);background:var(--primary-soft);border-radius:14px;line-height:1.75}
+.mf-form-help{display:flex;align-items:flex-start;gap:8px;font-size:11px;line-height:1.85;padding:12px;background:var(--primary-soft);color:var(--text-strong);border:1px solid var(--primary-border);border-radius:13px;margin:0}
+.mf-form-help i{color:var(--primary);margin-top:4px}
+.mf-skeleton-grid{display:grid;gap:11px}
+.mf-skeleton{min-height:98px;display:grid;gap:10px;padding:15px;border:1px solid var(--border);border-radius:18px;background:var(--surface)}
+.mf-skeleton span{height:13px;border-radius:8px;background:linear-gradient(90deg,var(--surface-2),var(--border),var(--surface-2));background-size:200% 100%;animation:mf-shimmer 1.3s linear infinite}
+.mf-skeleton span:nth-child(1){width:45%}.mf-skeleton span:nth-child(2){width:75%}.mf-skeleton span:nth-child(3){width:59%}
+@keyframes mf-shimmer{to{background-position-x:-200%}}
+.oz-receipt-page select,#myfntPaymentEditForm select{width:100%;min-height:46px;border:1px solid var(--border);border-radius:13px;background:var(--surface);color:var(--text-strong);padding:0 10px}
+.mf-approval-board{display:grid;gap:10px;margin:12px 0}
+.mf-approval-card{padding:13px;border:1px solid var(--primary-border);background:var(--surface);border-radius:14px;display:grid;gap:8px}
+.mf-approval-card strong{font-size:12px;color:var(--text-strong)}
+.mf-approval-card span,.mf-approval-card p{font-size:11px;line-height:1.8;color:var(--text-2);margin:0}
+.mf-approval-card button{justify-self:start}
+[data-theme="dark"] .mf-page-head{background:linear-gradient(115deg,#820332,#C4014D 70%,#9b234d)}
+[data-theme="dark"] .mf-record:hover{box-shadow:0 7px 20px rgba(0,0,0,.18)!important}
+[data-theme="dark"] .mf-skeleton span{background-image:linear-gradient(90deg,#29202a,#3f303a,#29202a)}
+@media(min-width:680px){.mf-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.mf-controls{grid-template-columns:minmax(0,2fr) minmax(110px,1fr) minmax(110px,1fr)}.mf-search{grid-column:auto}.mf-records{grid-template-columns:repeat(2,minmax(0,1fr))!important}.mf-client-balances{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-skeleton-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.mf-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.mf-client-balances{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:359px){#myfntPaymentsWindow .window__body,#myfntCustomersWindow .window__body{padding-inline:7px}.mf-panel{padding:9px}.mf-controls{grid-template-columns:1fr}.mf-search{grid-column:auto}.mf-record-top{flex-wrap:wrap}.mf-metric-value{font-size:17px}.mf-metric{padding:10px}}
+@media(prefers-reduced-motion:reduce){.mf-skeleton span{animation:none}.mf-record .myfnt-actions button:active{transform:none}}
+/* V2.5 specificity guard: the legacy first-child column rule must not stack card headers. */
+.myfnt-record.mf-record>.mf-record-top{display:flex!important;flex-direction:row!important;align-items:center!important;gap:9px;flex:0 1 auto!important;min-width:0}
+.myfnt-record.mf-record>.mf-record-top .mf-record-heading{flex:1 1 120px;min-width:0}
+
+/* Integrated V2.6/V2.7 feature styling; maintained here rather than patch layers */
+
+/* Finance modal shell: one scroll container, predictable keyboard and dark mode. */
+#receiptWindow,#myfntPaymentsWindow,#myfntCustomersWindow,#myfntCustomerDetailWindow,#myfntPaymentEditWindow,#myfntPaymentAuditWindow{min-width:0;max-width:100vw;overscroll-behavior:contain;}
+#receiptWindow .window__body,#myfntPaymentsWindow .window__body,#myfntCustomersWindow .window__body,#myfntCustomerDetailWindow .window__body,#myfntPaymentEditWindow .window__body,#myfntPaymentAuditWindow .window__body{min-height:0;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;overscroll-behavior-y:contain;touch-action:pan-y;scrollbar-gutter:stable;scroll-padding-block:12px 100px;}
+#myfntPaymentsWindow .myfnt-page,#myfntCustomersWindow .myfnt-page,#myfntCustomerDetailWindow .myfnt-page,#myfntPaymentEditWindow .myfnt-page,#myfntPaymentAuditWindow .myfnt-page{overflow:visible!important;min-height:0;display:block;max-width:100%;}
+#myfntPaymentsContent,#myfntCustomersContent,#myfntCustomerDetail{min-width:0;width:100%;}
+#receiptWindow .window__header,#myfntPaymentsWindow .window__header,#myfntCustomersWindow .window__header,#myfntCustomerDetailWindow .window__header,#myfntPaymentEditWindow .window__header{position:relative;z-index:2;min-height:62px;background:var(--surface);border-bottom:1px solid var(--border);}
+#receiptWindow .window__header .icon-btn,#myfntPaymentsWindow .window__header .icon-btn,#myfntCustomersWindow .window__header .icon-btn,#myfntCustomerDetailWindow .window__header .icon-btn,#myfntPaymentEditWindow .window__header .icon-btn{width:44px;height:44px;min-width:44px;min-height:44px;flex-shrink:0;touch-action:manipulation;z-index:3;}
+#receiptWindow .window__body{padding:12px 12px calc(96px + env(safe-area-inset-bottom))!important;}
+#receiptWindow .oz-receipt-hero{background:linear-gradient(130deg,var(--primary-soft),var(--surface) 85%);border-color:var(--primary-border);gap:12px;color:var(--text-strong);}
+#receiptWindow .oz-receipt-hero strong,#receiptWindow .oz-receipt-hero small{color:var(--text-strong);}
+#receiptWindow .oz-receipt-hero small{color:var(--text-2);font-size:11px;}
+#receiptWindow .oz-receipt-page .field{min-width:0;}
+#receiptWindow .oz-receipt-page .field input,#receiptWindow .oz-receipt-page .field select,#myfntPaymentEditWindow .field input,#myfntPaymentEditWindow .field select,#myfntPaymentEditWindow .field textarea{background:var(--surface)!important;border:1px solid var(--border)!important;color:var(--text-strong)!important;box-shadow:none!important;min-height:48px;width:100%;max-width:100%;font-size:16px;}
+#receiptWindow .oz-receipt-page .field input:focus-visible,#receiptWindow .oz-receipt-page .field select:focus-visible{border-color:var(--primary)!important;box-shadow:0 0 0 3px var(--primary-soft)!important;outline:0;}
+#receiptWindow .oz-field-icon{position:relative;}
+#receiptWindow .oz-field-icon>i{pointer-events:none;color:var(--primary);}
+#receiptWindow .oz-receipt-picker{position:relative;z-index:4;}
+#receiptWindow .oz-receipt-results{max-height:min(36dvh,272px);overflow-y:auto;overscroll-behavior:contain;background:var(--surface);color:var(--text-strong);border-color:var(--border);box-shadow:var(--sh-sm);}
+#receiptWindow .oz-receipt-results[hidden]{display:none!important;}
+#receiptWindow .oz-receipt-results button{color:var(--text-strong);background:var(--surface);min-height:54px;touch-action:manipulation;}
+#receiptWindow .oz-receipt-summary:empty,#receiptWindow .oz-receipt-history:empty{display:none;}
+#receiptWindow .oz-receipt-summary{min-width:0;overflow-wrap:anywhere;line-height:1.8;background:var(--surface);border-color:var(--border);}
+#receiptWindow .oz-receipt-history{min-width:0;overflow-wrap:anywhere;line-height:1.8;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px;color:var(--text-2);}
+#receiptWindow .mf-form-help{color:var(--text-strong);background:var(--primary-soft);}
+.mf-contact-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0;}
+.mf-contact-link{min-width:0;min-height:47px;text-decoration:none;border:1px solid var(--border);border-radius:13px;display:flex;justify-content:center;align-items:center;gap:8px;font-weight:800;font-size:12px;background:var(--surface);color:var(--primary);touch-action:manipulation;}
+.mf-contact-link i{font-size:15px;}.mf-contact-call{border-color:var(--primary-border);background:var(--primary-soft)}
+.mf-contact-wa{background:var(--success-soft);color:var(--success);border-color:transparent}
+.mf-contact-sms{background:var(--info-soft);color:var(--info);border-color:transparent}
+.mf-contact-link[aria-disabled="true"]{opacity:.4;pointer-events:none;}
+#myfntCustomerDetail .mf-client-hero{align-items:flex-start;min-width:0;}
+#myfntCustomerDetail .mf-panel{min-width:0;}
+#myfntCustomerDetail .mf-client-item{min-width:0;}
+#myfntPaymentAuditWindow pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;}
+#myfntCustomersWindow .mf-panel--filters,#myfntPaymentsWindow .mf-panel--filters{scroll-margin-top:10px;}
+.mf-record{content-visibility:auto;contain-intrinsic-size:auto 220px;}
+.mf-pages button{min-width:40px;min-height:42px;touch-action:manipulation;}
+#myfntCustomersWindow button,#myfntPaymentsWindow button,#myfntCustomerDetailWindow button{touch-action:manipulation;}
+[data-theme="dark"] #receiptWindow .window__body,[data-theme="dark"] #myfntPaymentsWindow .window__body,[data-theme="dark"] #myfntCustomersWindow .window__body,[data-theme="dark"] #myfntCustomerDetailWindow .window__body,[data-theme="dark"] #myfntPaymentEditWindow .window__body{background:#111015;}
+[data-theme="dark"] #receiptWindow .oz-receipt-hero{background:linear-gradient(135deg,#321724,#1b171d);border-color:#603247;}
+[data-theme="dark"] #receiptWindow .oz-receipt-hero strong,[data-theme="dark"] #receiptWindow .oz-receipt-hero small{color:var(--text-strong);}
+[data-theme="dark"] .mf-contact-link{border-color:var(--border);}
+[data-theme="dark"] .mf-contact-wa{background:#153823;color:#a9efc5;}
+[data-theme="dark"] .mf-contact-sms{background:#162c46;color:#afd2ff;}
+[data-theme="dark"] .mf-contact-call{background:#371421;color:#ffb0d0;}
+[data-theme="dark"] .mf-record{background:#211b22!important;}
+[data-theme="dark"] .mf-record-amount strong{color:#ffabc9;}
+[data-theme="dark"] .mf-page-head p{color:rgba(255,255,255,.83);}
+[data-theme="dark"] .mf-record-meta>span{color:#dfc5d1;border-color:#493541;background:#2b222d;}
+[data-theme="dark"] .mf-pages button{background:#282129;border-color:#554252;color:#f8e7f0;}
+[data-theme="dark"] .mf-pages button[aria-current="page"]{background:#C4014D;color:#fff;border-color:#C4014D;}
+[data-theme="dark"] #myfntPaymentAuditWindow pre{color:#f8eaf0;background:#282129;}
+@media(max-width:430px){#receiptWindow .oz-receipt-page .field{grid-column:1/-1;}#receiptWindow .oz-receipt-hero{padding:13px;}#myfntPaymentsWindow .window__body,#myfntCustomersWindow .window__body,#myfntCustomerDetailWindow .window__body{padding-inline:10px;} .mf-contact-link{font-size:11px;gap:5px;}}
+@media(prefers-reduced-motion:reduce){#receiptWindow,#myfntPaymentsWindow,#myfntCustomersWindow,#myfntCustomerDetailWindow{transition:none!important;}.mf-skeleton span{animation:none!important;}}
+/* Restore grid spacing in the directory content: only the window body is a scroller. */
+#myfntCustomersContent{display:grid!important;gap:14px;}
+#myfntPaymentsContent,#myfntCustomerDetail{display:grid;gap:14px;}
+/* Avoid the legacy .myfnt-page overflow!important override on the modal itself. */
+#myfntPaymentsWindow .window__body.myfnt-page,#myfntCustomersWindow .window__body.myfnt-page,#myfntCustomerDetailWindow .window__body.myfnt-page,#myfntPaymentEditWindow .window__body.myfnt-page,#myfntPaymentAuditWindow .window__body.myfnt-page{overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;}
+/* Customer notes / void explanations must use the active theme, not browser white. */
+#myfntCustomerDetail #myfntCustomerNote,
+#myfntPaymentsWindow #myfntVoidReason,
+#myfntPaymentEditWindow .window__body textarea{box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:108px;resize:vertical;border:1px solid var(--border)!important;background:var(--surface-2)!important;color:var(--text-strong)!important;border-radius:13px;padding:13px 12px;font:inherit;font-size:14px;line-height:1.7;outline:0;}
+#myfntCustomerDetail #myfntCustomerNote:focus-visible,
+#myfntPaymentsWindow #myfntVoidReason:focus-visible,
+#myfntPaymentEditWindow .window__body textarea:focus-visible{border-color:var(--primary)!important;box-shadow:0 0 0 3px var(--primary-soft)!important;}
+[data-theme="dark"] #myfntCustomerDetail #myfntCustomerNote::placeholder,
+[data-theme="dark"] #myfntPaymentsWindow #myfntVoidReason::placeholder{color:#c1aab6;opacity:1;}
+
+/* Myfnt 2.7: financial forms and mobile navigation. No layout changes to calendar. */
+#receiptWindow,#myfntPaymentsWindow,#myfntCustomersWindow,#myfntCustomerDetailWindow,#myfntPaymentEditWindow,#myfntPaymentAuditWindow{color:var(--text-strong);}
+#myfntPaymentAuditWindow .window__header{border-bottom:1px solid var(--border);min-height:62px;}
+#myfntPaymentAuditWindow .window__header button{width:44px;height:44px;min-width:44px;min-height:44px;flex-shrink:0;touch-action:manipulation;}
+#receiptWindow .oz-receipt-summary .oz-receipt-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0;}
+#receiptWindow .oz-receipt-summary .oz-receipt-stats span{min-width:0;overflow-wrap:anywhere;}
+#receiptWindow .oz-receipt-summary .oz-receipt-stats b{font-variant-numeric:tabular-nums;}
+#receiptWindow .oz-receipt-history>div{border-bottom:1px dashed var(--border);padding-block:6px;}
+#receiptWindow .oz-receipt-history>div:last-child{border-bottom:0;}
+#receiptWindow .oz-receipt-page input,#receiptWindow .oz-receipt-page select,#myfntPaymentEditWindow input,#myfntPaymentEditWindow select,#myfntPaymentEditWindow textarea{font-size:16px!important;color-scheme:light;}
+[data-theme="dark"] #receiptWindow .oz-receipt-page input,[data-theme="dark"] #receiptWindow .oz-receipt-page select,[data-theme="dark"] #myfntPaymentEditWindow input,[data-theme="dark"] #myfntPaymentEditWindow select,[data-theme="dark"] #myfntPaymentEditWindow textarea{color-scheme:dark;}
+#myfntCustomerBalanceCurrency{font-size:13px!important;font-weight:700;}
+#myfntCustomersWindow .mf-controls,#myfntPaymentsWindow .mf-controls{align-items:end;}
+#myfntCustomersWindow .mf-metric-value,#myfntPaymentsWindow .mf-metric-value{font-variant-numeric:tabular-nums;}
+#myfntPaymentsContent .mf-record{content-visibility:auto;contain-intrinsic-size:auto 160px;}
+#myfntCustomerDetail .mf-contact-link:focus-visible,#myfntPaymentsWindow button:focus-visible,#myfntCustomersWindow button:focus-visible,#myfntCustomerDetailWindow button:focus-visible,#myfntPaymentAuditWindow button:focus-visible{
+  outline:3px solid var(--primary);outline-offset:3px;
+}
+#myfntPaymentAuditBody{display:grid;gap:13px;max-width:100%;min-width:0;}
+#myfntPaymentAuditBody .mf-audit-heading{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:14px;border-radius:15px;background:var(--primary-soft);border:1px solid var(--primary-border);}
+#myfntPaymentAuditBody .mf-audit-heading strong{color:var(--text-strong);display:flex;gap:8px;align-items:center;}
+#myfntPaymentAuditBody .mf-audit-heading small{color:var(--text-2);}
+#myfntPaymentAuditBody .mf-audit-records{display:grid;gap:9px;min-width:0;}
+#myfntPaymentAuditBody .mf-audit-record{display:grid;gap:8px!important;}
+#myfntPaymentAuditBody .mf-audit-record b{color:var(--primary);}
+#myfntPaymentAuditBody .mf-audit-record details{width:100%;min-width:0;border:1px solid var(--border);border-radius:11px;background:var(--surface);padding:9px;}
+#myfntPaymentAuditBody .mf-audit-record summary{cursor:pointer;font-size:12px;color:var(--text-strong);font-weight:750;min-height:30px;}
+#myfntPaymentAuditBody .mf-audit-record pre{font-size:12px;line-height:1.75;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text-strong);background:var(--surface-2);margin:10px 0 0;padding:11px;max-height:370px;overflow-y:auto;}
+#myfntPaymentsWindow #myfntPaymentEditWindow .booking-form{min-width:0;gap:12px;}
+#myfntPaymentEditWindow .field,#myfntPaymentEditWindow .field>*{min-width:0;}
+[data-theme="dark"] #myfntPaymentAuditBody .mf-audit-record,[data-theme="dark"] #myfntCustomerDetail .mf-client-item{background:#231c25;border-color:#53404b;}
+[data-theme="dark"] #myfntPaymentAuditBody .mf-audit-record details{background:#2b222d;border-color:#5b4552;}
+[data-theme="dark"] #myfntPaymentAuditBody .mf-audit-record pre{background:#17131a;color:#f9eaf2;}
+[data-theme="dark"] #myfntCustomerDetail .mf-client-ledger,[data-theme="dark"] #myfntCustomersWindow .mf-client-ledger{background:#2b232c;border-color:#604757;}
+[data-theme="dark"] #myfntCustomerDetailWindow .mf-contact-link:focus-visible{outline-color:#ff8cbd;}
+@media(max-width:390px){
+  #receiptWindow .oz-receipt-summary .oz-receipt-stats{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #receiptWindow .oz-receipt-summary .oz-receipt-stats span:last-child{grid-column:auto;}
+  #myfntPaymentsWindow .mf-page-head,#myfntCustomersWindow .mf-page-head{padding:15px;}
+}
+@media(min-width:740px){#myfntCustomersWindow .mf-controls{grid-template-columns:minmax(220px,2fr) 1fr 1fr;}#myfntPaymentAuditBody{max-width:930px;margin-inline:auto;}}
+@media(prefers-reduced-motion:reduce){#myfntPaymentsWindow *,#myfntCustomersWindow *,#myfntCustomerDetailWindow *,#receiptWindow *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important;}}
+
+/* 2.14.0 — semantic financial colors: income green, expense red. */
+.mf-money-in{color:var(--success,#18864b)!important}
+.mf-money-out{color:var(--danger,#b42318)!important}
+.mf-record-amount .mf-money-in,.mf-record-amount .mf-money-out{font-weight:900}
+
+/* Myfnt 2.14.26: receipt autocomplete is an overlay, never a layout row. */
+#receiptWindow .oz-receipt-picker{position:relative;isolation:isolate;z-index:8;overflow:visible;}
+#receiptWindow .oz-receipt-picker #receiptBookingResults:not([hidden]){position:absolute;inset-inline:0;top:calc(100% + 5px);width:100%;box-sizing:border-box;max-height:min(245px,38dvh);overflow-y:auto;overscroll-behavior:contain;z-index:40;background:var(--surface,#fff);color:var(--text-strong,#242027);box-shadow:0 12px 28px rgba(0,0,0,.18);border:1px solid var(--border,#ddd);border-radius:12px;}
+#receiptWindow .oz-receipt-picker #receiptBookingResults[hidden]{display:none!important;}
+#receiptWindow .oz-receipt-picker #receiptBookingResults button{width:100%;min-width:0;overflow-wrap:anywhere;}
+#receiptWindow #receiptAmountWords{display:block;min-height:2.9em;max-height:2.9em;overflow:auto;overflow-wrap:anywhere;scrollbar-width:thin;}
+#receiptWindow .oz-receipt-summary .oz-receipt-stats{min-width:0;}
+#receiptWindow .oz-receipt-summary .oz-receipt-stats span{min-width:0;display:grid;align-content:start;gap:2px;}
+#receiptWindow .oz-receipt-summary .oz-receipt-stats b{overflow-wrap:anywhere;font-size:clamp(11px,2.9vw,14px);line-height:1.4;}
+[data-theme="dark"] #receiptWindow .oz-receipt-picker #receiptBookingResults:not([hidden]){background:var(--surface,#231c25);border-color:var(--border,#53404b);}
+
+/* Receipt client details: preserve form geometry in RTL and dark mode. */
+#receiptWindow .oz-receipt-customer-phone{display:block;width:fit-content;max-width:100%;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;margin-block:3px 5px;font-variant-numeric:tabular-nums;}
+#receiptWindow #receiptBookingSummary{min-width:0;overflow-wrap:anywhere;}
+#receiptWindow #receiptBookingSummary .oz-receipt-stats{min-width:0;}
+
+/* Compact anchored booking suggestions */
+#receiptWindow .oz-receipt-picker #receiptBookingResults:not([hidden]){max-height:min(184px,29dvh);border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.13)}
+#receiptWindow .oz-receipt-picker #receiptBookingResults button{padding:8px 11px;font-size:12px;line-height:1.35}
+#receiptBookingSummary .oz-receipt-stats{align-items:stretch}
+#receiptBookingSummary .oz-receipt-stats b{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+
+#receiptBookingSummary .mf-receipt-event-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-block:7px}
+#receiptBookingSummary .mf-receipt-event-row span{display:inline-flex;align-items:center;gap:5px;min-width:0;padding:5px 8px;border-radius:8px;background:var(--surface-2,var(--surface));font-size:12px;overflow-wrap:anywhere}
+#receiptBookingSummary .mf-receipt-event-row span:first-child{font-weight:800;color:var(--primary)}
+
+/* 2.14.48 — main cashbox: one derived book balance, never a second mutable ledger */
+.mf-cashbox{gap:15px;border-color:var(--primary-border,var(--border));background:var(--surface)}
+.mf-cashbox-title{display:flex;align-items:center;gap:12px;min-width:0}
+.mf-cashbox-symbol{width:47px;height:47px;flex:0 0 47px;display:grid;place-items:center;border-radius:16px;background:var(--primary-soft);color:var(--primary);font-size:19px}
+.mf-cashbox-title h4{font-size:17px;margin:0;color:var(--text-strong)}
+.mf-cashbox-title p{font-size:11px;line-height:1.75;color:var(--text-2);margin:4px 0 0}
+.mf-cashbox-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:10px}
+.mf-cashbox-currency{min-width:0;border:1px solid var(--border);background:var(--surface-2);border-radius:15px;padding:12px;display:grid;gap:10px}
+.mf-cashbox-currency-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mf-cashbox-currency-head strong{color:var(--text-strong);font-size:13px}.mf-cashbox-currency-head span{color:var(--text-2);font-size:10px}
+.mf-cashbox-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.mf-cashbox-figures>div{display:grid;gap:3px;min-width:0;padding:9px;border-radius:10px;background:var(--surface)}
+.mf-cashbox-figures small{font-size:10px;color:var(--text-2)}
+.mf-cashbox-figures b,.mf-cashbox-figures strong{font-size:clamp(13px,3.7vw,20px);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.mf-cashbox-positive{color:var(--success)}.mf-cashbox-negative{color:var(--danger)}
+.mf-cashbox-figures .mf-cashbox-net{grid-column:1/-1;background:var(--primary-soft);border:1px solid var(--primary-border)}
+.mf-cashbox-net strong{color:var(--primary)}.mf-cashbox-hold{color:var(--text-2);font-size:11px;line-height:1.7}
+.mf-cashbox-foot{font-size:11px;line-height:1.85;color:var(--text-2);border-top:1px solid var(--border);padding-top:10px}
+.mf-cashbox-empty{font-size:12px;color:var(--text-2);margin:0}
+@media(max-width:370px){.mf-cashbox-grid{grid-template-columns:1fr}.mf-cashbox-title h4{font-size:15px}}
+
+/* v2.15.45: scoped movement filters and correction chips */
+.mf-payment-filters{display:grid;gap:12px;margin:14px 0;padding:12px;border:1px solid var(--border-color,rgba(128,128,128,.24));border-radius:16px;background:var(--card-bg,transparent)}
+.mf-filter-section{display:flex;flex-wrap:wrap;align-items:center;gap:9px;min-width:0}.mf-filter-section>strong{font-size:.81rem;min-width:74px;color:var(--text-secondary,var(--text-color,inherit))}.mf-filter-chips,.mf-edit-choice{display:flex;flex-wrap:wrap;gap:6px;min-width:0}.mf-filter-chip{appearance:none;background:var(--surface-secondary,rgba(128,128,128,.10));border:1px solid var(--border-color,rgba(128,128,128,.25));color:var(--text-color,inherit);border-radius:999px;min-height:36px;padding:7px 13px;font:inherit;font-size:.85rem;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}.mf-filter-chip:active{transform:scale(.97)}.mf-filter-chip.is-active,.mf-filter-chip[aria-pressed=true]{background:var(--primary-color,#8c6a47);border-color:var(--primary-color,#8c6a47);color:#fff}.mf-filter-chip:focus-visible{outline:2px solid var(--primary-color,#8c6a47);outline-offset:3px}.mf-filter-tag{display:flex;align-items:center;gap:8px;max-width:200px;min-width:0}.mf-filter-tag select{max-width:160px;min-height:38px;border:1px solid var(--border-color,rgba(128,128,128,.3));background:var(--card-bg,var(--surface,#fff));color:var(--text-color,inherit);border-radius:12px;padding:5px 10px}.mf-filter-future{font-size:.78rem;opacity:.66;border:1px dashed currentColor;border-radius:999px;padding:6px 10px}.mf-native-choice{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}.mf-edit-choice{margin-top:8px}.mf-edit-tags{margin:0 0 8px}.mf-edit-choice .mf-filter-chip{min-height:38px}@media(prefers-reduced-motion:reduce){.mf-filter-chip{transition:none}}@media(max-width:390px){.mf-payment-filters{padding:10px}.mf-filter-section>strong{min-width:100%;}.mf-filter-chip{padding:7px 10px;font-size:.8rem}}
+
+.mf-filter-custom-tag{min-height:38px;max-width:200px;min-width:120px;flex:1;border:1px solid var(--border-color,rgba(128,128,128,.3));border-radius:12px;padding:7px 11px;background:var(--card-bg,var(--surface,#fff));color:var(--text-color,inherit);font:inherit;font-size:.83rem}
+
+/* Single financial filters launcher; the filter panel is a floating surface, not a new page row. */
+#myfntPaymentsWindow .mf-finance-filter-launch{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-block:10px 8px;min-width:0}
+#myfntPaymentsWindow .mf-finance-filter-trigger,#myfntPaymentsWindow .mf-finance-filter-reset{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:43px;border-radius:12px;border:1px solid var(--border-color,var(--border,#9994));padding:9px 12px;background:var(--surface-secondary,var(--card-bg,#f6f3f5));color:var(--text-strong,var(--text,#33212c));font:inherit;font-size:13px;font-weight:750;cursor:pointer}
+#myfntPaymentsWindow .mf-finance-filter-trigger{background:var(--primary,#c4014d);color:#fff;border-color:transparent}
+#myfntPaymentsWindow .mf-finance-filter-trigger b{background:#fff2;color:inherit;border-radius:999px;padding:1px 7px}
+#myfntPaymentsWindow .mf-finance-filter-reset:disabled{opacity:.55;cursor:default}
+#myfntPaymentsWindow .mf-finance-filter-note{font-size:12px;color:var(--text-2,var(--muted,#716772))}
+#myfntPaymentsWindow .mf-finance-filter-popover{position:absolute;z-index:45;top:calc(100% + 5px);inset-inline-start:0;width:min(100%,620px);max-height:min(63dvh,440px);overflow:auto;overscroll-behavior:contain;padding:12px;border-radius:17px;border:1px solid var(--border-color,var(--border,#8885));background:var(--surface,var(--card-bg,#fff));color:var(--text-strong,var(--text,#30232a));box-shadow:0 18px 38px #0003;-webkit-overflow-scrolling:touch}
+#myfntPaymentsWindow .mf-finance-filter-popover-head{display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:14px}
+#myfntPaymentsWindow .mf-finance-filter-popover-head button{border:0;background:transparent;color:inherit;min-height:40px;font:inherit;cursor:pointer}
+#myfntPaymentsWindow .mf-finance-filter-popover .mf-payment-filters{padding:8px 0 0;border:0;background:transparent;margin:0}
+@media(max-width:490px){#myfntPaymentsWindow .mf-finance-filter-launch{gap:6px}#myfntPaymentsWindow .mf-finance-filter-note{width:100%}#myfntPaymentsWindow .mf-finance-filter-popover{max-height:52dvh;width:100%}}
+
+/* Myfnt 2.15.45 — semantic ledger labels for notifications and message records. */
+.notification-card__meta .mf-ledger-tag,
+#myfntMessagesWindow .mf-msg-sheet .mf-ledger-tag{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:100%;width:max-content;white-space:normal;overflow-wrap:anywhere;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.5;background:var(--surface-2);border:1px solid var(--border);color:var(--text-strong)}
+.notification-card__meta .mf-ledger-tag.is-in{color:var(--success);background:var(--success-soft);border-color:var(--success)}
+.notification-card__meta .mf-ledger-tag.is-out{color:var(--danger);background:var(--danger-soft);border-color:var(--danger)}
+.notification-card__meta .mf-ledger-tag.is-hold{color:var(--warning);background:var(--warning-soft);border-color:var(--warning)}
+.notification-card__meta .mf-ledger-tag.is-fine{color:var(--danger);background:var(--danger-soft);border-color:var(--danger)}
+.notification-card__meta .mf-ledger-tag.is-neutral{color:var(--text-strong);background:var(--surface-2);border-color:var(--border)}
+#myfntMessagesWindow .mf-msg-sheet td small.mf-ledger-tag{font-size:11px;margin-top:5px}
+#myfntPaymentsWindow .mf-record-amount:has(+ .mf-record-meta) strong{font-variant-numeric:tabular-nums}
+#myfntPaymentsWindow .mf-record:has(.mf-avatar--in) .mf-record-amount strong{color:var(--success)}
+#myfntPaymentsWindow .mf-record:has(.mf-avatar--out) .mf-record-amount strong{color:var(--danger)}
+.mf-backup-secure-link{display:inline-flex;align-items:center;gap:8px;width:100%;justify-content:center;min-height:44px;margin-block:7px 11px}
+
+#myfntMessagesWindow .mf-msg-sheet .mf-ledger-tag.is-hold{background:var(--warning-soft);color:var(--warning);border-color:var(--warning)}
+#myfntMessagesWindow .mf-msg-sheet .mf-ledger-tag.is-in{background:var(--success-soft);color:var(--success);border-color:var(--success)}
+#myfntMessagesWindow .mf-msg-sheet .mf-ledger-tag.is-out,#myfntMessagesWindow .mf-msg-sheet .mf-ledger-tag.is-fine{background:var(--danger-soft);color:var(--danger);border-color:var(--danger)}
+
+/* خيارات المالية: دلالة الاتجاه ثابتة في الثيم الفاتح والداكن، والاختيار يتضح بالحدود لا باللون وحده. */
+.mf-filter-chip[data-mf-finance-value="in"],.mf-edit-choice .mf-filter-chip[data-mf-edit-value="in"]{--mf-tone:#188657;border-color:color-mix(in srgb,var(--mf-tone) 55%,transparent)}
+.mf-filter-chip[data-mf-finance-value="out"],.mf-edit-choice .mf-filter-chip[data-mf-edit-value="out"]{--mf-tone:#c74747;border-color:color-mix(in srgb,var(--mf-tone) 55%,transparent)}
+.mf-filter-chip[data-mf-edit-tag="تأمين"]{--mf-tone:#b77921;border-color:color-mix(in srgb,var(--mf-tone) 55%,transparent)}
+.mf-filter-chip[data-mf-edit-tag="غرامة"]{--mf-tone:#bc4545;border-color:color-mix(in srgb,var(--mf-tone) 55%,transparent)}
+.mf-filter-chip[data-mf-edit-tag="عربون"],.mf-filter-chip[data-mf-edit-tag="دفعة"]{--mf-tone:#19815b;border-color:color-mix(in srgb,var(--mf-tone) 55%,transparent)}
+.mf-filter-chip.is-active,.mf-filter-chip[aria-pressed="true"]{background:var(--mf-tone,var(--primary-color,#8c6a47));border-color:var(--mf-tone,var(--primary-color,#8c6a47));color:white;font-weight:700;box-shadow:0 0 0 2px color-mix(in srgb,var(--mf-tone,var(--primary-color,#8c6a47)) 18%,transparent)}
+.mf-movement-preview-actions{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:9px;padding:12px 4px;justify-content:flex-start;background:var(--card-bg,var(--surface,#fff));border-top:1px solid var(--border-color,rgba(128,128,128,.25))}
+.mf-preview-action{appearance:none;min-height:44px;border:1px solid var(--border-color,rgba(128,128,128,.3));border-radius:12px;background:var(--surface-secondary,rgba(128,128,128,.10));color:var(--text-color,inherit);padding:9px 14px;font:inherit;font-weight:650;cursor:pointer}
+.mf-preview-action--edit{border-color:#b98638}.mf-preview-action--void{border-color:#c74747;color:var(--danger-color,#c74747)}.mf-preview-action--image{border-color:var(--primary-color,#8c6a47)}.mf-preview-action--back{margin-inline-start:auto}
+.mf-preview-action:focus-visible{outline:3px solid var(--primary-color,#8c6a47);outline-offset:2px}
+@media(max-width:390px){.mf-preview-action{flex:1 1 42%;text-align:center}.mf-preview-action--back{margin-inline-start:0}}
+
+
+/* RC91 — المصنّف المنبثق، شاشة التصحيح، ونافذة الإلغاء: تصميم واحد بدلاً من CSS متراكم. */
+#notificationBadge[hidden]{display:none!important}
+#receiptWindow .mf-rsection--amount .mf-receipt-tags{grid-column:1/-1;margin-top:8px}
+#receiptWindow .mf-receipt-row--memo{grid-template-columns:1fr!important}
+#myfntPaymentEditWindow .window__body{padding:12px 12px calc(82px + env(safe-area-inset-bottom));background:var(--bg)}
+#myfntPaymentEditWindow .mf-receipt-form{display:grid;gap:12px}
+#myfntPaymentEditWindow .mf-edit-context{margin:0;font-weight:750;border-radius:12px}
+#myfntPaymentEditWindow .mf-receipt-tags .mf-edit-tags{margin-top:7px}
+#myfntPaymentEditWindow .mf-receipt-actions,#myfntPaymentVoidWindow .mf-receipt-actions{display:flex;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;z-index:2;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:13px}
+#myfntPaymentEditWindow .mf-receipt-actions button,#myfntPaymentVoidWindow .mf-receipt-actions button{flex:1;min-height:44px}
+#myfntPaymentVoidWindow .window__body{max-width:650px;width:100%;margin-inline:auto;padding:20px 14px calc(80px + env(safe-area-inset-bottom));background:var(--bg)}
+.mf-void-dialog-body{display:grid;gap:15px;align-content:start}
+.mf-void-dialog-body form{display:grid;gap:15px}
+.mf-void-icon{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:var(--danger-soft);color:var(--danger);font-size:26px;margin-inline:auto}
+.mf-void-dialog-body textarea{width:100%;min-height:100px;border:1px solid var(--border);border-radius:13px;background:var(--surface);color:var(--text);font:inherit;font-size:16px;padding:12px;resize:vertical}
+.mf-void-submit{background:var(--danger)!important;color:#fff!important;border-color:transparent!important}
+#myfntPaymentsWindow .mf-finance-filter-launch{z-index:5}
+#myfntPaymentsWindow .mf-finance-filter-backdrop{position:fixed;inset:0;z-index:40;border:0;background:rgba(21,14,21,.45);cursor:pointer}
+#myfntPaymentsWindow .mf-finance-filter-popover{position:fixed;inset-inline:12px;bottom:max(13px,env(safe-area-inset-bottom));top:auto;width:auto;max-height:min(78dvh,690px);overflow-y:auto;overscroll-behavior:contain;z-index:41;padding:14px;border-radius:21px;border:1px solid var(--border);background:var(--surface);box-shadow:0 16px 40px #0004;scrollbar-width:thin;scrollbar-color:var(--primary) var(--surface-2)}
+#myfntPaymentsWindow .mf-filter-section{display:grid;gap:9px;margin-block:10px}
+#myfntPaymentsWindow .mf-filter-section>strong{min-width:0;font-size:13px}
+#myfntPaymentsWindow .mf-filter-chips--grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#myfntPaymentsWindow .mf-filter-chips--grid .mf-filter-chip{width:100%;min-height:43px;text-align:center;border-radius:11px;font-size:12px}
+#myfntPaymentsWindow .mf-custom-tag-label{display:grid;gap:5px;margin-top:6px}
+#myfntPaymentsWindow .mf-custom-tag-label input{min-height:43px;width:100%;border:1px solid var(--border);border-radius:11px;padding:10px;background:var(--surface-2);color:var(--text)}
+#myfntCustomersContent .mf-customer-card{padding:11px!important;gap:9px!important;border-radius:15px!important}
+#myfntCustomersContent .mf-customer-card .mf-customer-money{display:grid;gap:5px}
+#myfntCustomersContent .mf-customer-card .mf-client-ledger{padding:9px;border-radius:10px;gap:4px 8px;font-size:10px}
+#myfntCustomersContent .mf-customer-card .mf-record-meta{font-size:10px}
+#myfntCustomersContent .mf-customer-card .myfnt-actions{padding-top:8px}
+#myfntCustomersContent .mf-customer-card .mf-open-client{width:100%;justify-content:center}
+#mfDiagLaunch{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom));left:11px;z-index:4000;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--primary-border);border-radius:50%;padding:0;background:var(--primary);color:#fff;box-shadow:0 5px 14px #0002;cursor:pointer}
+#mfDiagLaunch i{font-size:16px}
+#mfDiagLaunch.mf-diag-has-errors{background:var(--danger)}
+body:has(.window.is-open) #mfDiagLaunch,#mfDiagLaunch[aria-expanded="true"]{display:none}
+#mfUnifiedDiag{position:fixed;inset:5% 4%;z-index:2147483001;max-width:680px;margin:auto;padding:17px;overflow:auto;border:1px solid var(--border);border-radius:18px;background:var(--surface);color:var(--text);box-shadow:0 0 0 100vmax #0009;font:13px/1.7 system-ui;scrollbar-color:var(--primary) var(--surface-2);scrollbar-width:thin}
+#mfUnifiedDiag[hidden]{display:none!important}
+#mfUnifiedDiag .mf-diag-summary{padding:10px;border-radius:11px;background:var(--primary-soft);color:var(--text-strong)}
+#mfUnifiedDiag .mf-diag-event{padding:9px 0;border-bottom:1px solid var(--border);overflow-wrap:anywhere;font-size:11px}
+#mfUnifiedDiag .mf-diag-deep-results{padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:11px;background:var(--surface-2);color:var(--text-strong);font:11px/1.6 ui-monospace,monospace}
+#mfUnifiedDiag button{border:1px solid var(--border);color:var(--text-strong);background:var(--surface-2);border-radius:11px;min-height:42px}
+#addBtn.fab{background:linear-gradient(130deg,var(--primary),color-mix(in srgb,var(--primary) 72%,#381222))!important;box-shadow:-3px 4px 12px rgba(75,18,46,.22)!important;border:1px solid color-mix(in srgb,var(--primary) 60%,#fff)!important}
+#receiptImageWindow .mf-image-preview{scrollbar-color:var(--primary) var(--surface-2);scrollbar-width:thin}
+#receiptImageCanvas{max-width:100%;height:auto;border:1px solid var(--border);border-radius:12px}
+#myfntPaymentEditWindow .mf-receipt-tags input{background:var(--surface);color:var(--text-strong);border:1px solid var(--border);border-radius:12px;min-height:44px;padding:10px}
+@media(max-width:430px){#myfntPaymentEditWindow .mf-receipt-row--two{grid-template-columns:1fr}#myfntPaymentsWindow .mf-finance-filter-popover{inset-inline:7px;padding:11px;max-height:81dvh}#myfntCustomersContent .mf-customer-card .mf-client-ledger{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#mfDiagLaunch{transition:none}}

@@ -1,0 +1,137 @@
+
+/* OZAN 2.1.0 — مساحة البطاقات، رأس المعاينة والتواريخ والبحث */
+#previewWindow .oz-preview-header{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;align-items:center;flex-wrap:nowrap}
+#previewWindow .oz-preview-heading{min-width:0;text-align:center;padding:0}
+#previewWindow .oz-preview-header>.icon-btn{min-width:40px;min-height:40px;justify-self:center}
+#previewWindow .preview-contact-actions a,#previewWindow .preview-contact-actions a:hover,#previewWindow .preview-contact-actions a:focus{text-decoration:none!important;border-bottom:none!important;box-shadow:none!important}
+#availableDatesWindow .oz-month-window{min-height:0;overflow-y:auto;overflow-x:hidden}
+#availableDatesWindow .oz-month-actions--sticky{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 0 12px;background:var(--bg)}
+#availableDatesWindow .oz-availability-nav{position:sticky;top:0;z-index:6;background:var(--bg)}
+#availableDatesWindow .oz-month-actions--sticky{top:45px}
+#searchWindow .oz-search-toolbar{display:flex;align-items:stretch;gap:8px;position:sticky;top:0;z-index:2;background:var(--bg);padding:4px 0 10px}
+#searchWindow .oz-search-box{flex:1;min-width:0;height:58px;padding-inline:12px}
+#searchWindow .oz-search-box input{min-width:0;height:100%;flex:1;font-size:15px}
+#searchWindow .oz-search-box input::-webkit-search-cancel-button{display:none}
+#searchWindow .oz-search-clear{width:34px;height:34px;flex:0 0 auto;border:0;border-radius:11px;background:var(--surface-2);color:var(--muted);display:grid;place-items:center}
+#searchWindow .oz-search-clear[hidden],#searchWindow .oz-search-date-preview[hidden]{display:none!important}
+#searchWindow .oz-search-calendar{width:54px;min-width:54px;border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--primary);font-size:19px}
+#searchWindow .oz-search-date-preview{display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:15px;box-shadow:var(--sh-sm);margin-bottom:10px}
+#searchWindow .oz-search-date-preview>i{color:var(--primary);font-size:22px}
+#searchWindow .oz-search-date-preview>div{flex:1;display:grid;gap:2px}
+#searchWindow .oz-search-date-preview small{font-size:11px;color:var(--muted)}
+#searchWindow .oz-search-date-preview button{width:32px;height:32px;border-radius:10px;background:var(--surface-2)}
+#searchWindow .search-results{align-content:start;gap:10px;margin:0;padding-bottom:env(safe-area-inset-bottom)}
+#searchWindow .search-results .booking-card{height:auto;min-height:108px;contain:layout style}
+.oz-about-hero{border-radius:20px;padding:24px 19px;background:linear-gradient(135deg,var(--primary),#832047);color:white;box-shadow:0 10px 25px #830f3625;line-height:1.75}
+.oz-about-hero h3,.oz-about-hero p{color:white!important;margin:0 0 9px!important}
+.oz-about-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.oz-about-kpi{border:1px solid var(--border);padding:14px;border-radius:14px;background:var(--surface);display:grid;gap:3px}
+.oz-about-kpi i{color:var(--primary);font-size:20px}
+.oz-about-kpi strong{font-size:15px;color:var(--text-strong)}
+.oz-about-kpi span{font-size:11px;color:var(--muted)}
+.oz-about-panel{margin:15px 0;padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--border)}
+.oz-about-panel h3{margin:0 0 7px!important}
+.oz-about-bars{display:grid;gap:13px;margin:14px 0 8px}
+.oz-about-bar label{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;margin-bottom:5px}
+.oz-about-bar meter{display:block;width:100%;height:12px;accent-color:var(--primary)}
+.oz-about-note{font-size:11px;color:var(--muted);line-height:1.8}
+
+/* 2.14.13 — smart sidebar install entry */
+.sidebar-install-card{width:calc(100% - 24px);margin:10px 12px 4px;padding:13px 14px;border:0;border-radius:18px;background:linear-gradient(135deg,#C4014D,#96003A);color:#fff;display:flex;align-items:center;gap:11px;text-align:right;box-shadow:0 12px 30px rgba(196,1,77,.22);cursor:pointer}
+.sidebar-install-card[hidden]{display:none!important}.sidebar-install-icon{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.16);font-size:17px;flex:0 0 auto}.sidebar-install-copy{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.sidebar-install-copy strong{font-size:14px;line-height:1.35}.sidebar-install-copy small{font-size:10.5px;opacity:.86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sidebar-install-arrow{font-size:12px;opacity:.8}
+.sidebar-install-card:active{transform:scale(.985)}
+
+/* Myfnt 2.15.86 — compact one-screen receipt. The booking picker alone spans full width. */
+#receiptWindow{--rr-accent:var(--primary,#c4014d);--rr-bg:var(--surface-2,var(--background,#f8f5f7));--rr-card:var(--surface,#fff);--rr-line:var(--border,#e8dce3);--rr-text:var(--text-strong,#23212a);--rr-sub:var(--text-2,#6e6871)}
+#receiptWindow .mf-receipt-header{min-height:43px!important;padding:4px 12px!important;background:var(--rr-card);border-bottom:1px solid var(--rr-line)}
+#receiptWindow .mf-receipt-header .window__eyebrow,#receiptWindow .mf-receipt-header-badge{display:none!important}
+#receiptWindow .mf-receipt-header h2{font-size:16px!important;line-height:1.3;margin:0}
+#receiptWindow .window__body.oz-receipt-page{display:block!important;width:100%;max-width:none!important;margin:0!important;padding:5px 8px max(7px,env(safe-area-inset-bottom))!important;background:var(--rr-bg);overflow-y:auto;overscroll-behavior:contain}
+#receiptWindow #receiptForm{display:flex!important;flex-direction:column!important;align-items:stretch;gap:5px!important;width:100%;max-width:780px;margin:0 auto;padding:0;min-width:0}
+#receiptWindow #receiptForm>.mf-rsection{display:flex!important;flex-direction:column!important;gap:4px!important;width:100%;min-width:0;padding:6px 8px!important;border:1px solid var(--rr-line);border-radius:11px;background:var(--rr-card);box-shadow:none;grid-column:auto!important}
+#receiptWindow .mf-rsection-head{display:flex;gap:6px;align-items:center;padding:0!important;border:none!important;min-height:17px}
+#receiptWindow .mf-rsection-icon{width:20px;height:20px;flex:0 0 20px;display:grid;place-items:center;border-radius:6px;background:var(--primary-soft,#fceaf1);color:var(--rr-accent);font-size:10px}
+#receiptWindow .mf-rsection-head>div{flex:1;min-width:0}
+#receiptWindow .mf-rsection-head h3{margin:0;color:var(--rr-text);font-size:11px;line-height:1.3;font-weight:800}
+#receiptWindow .mf-rsection-head small{display:none!important}
+#receiptWindow .mf-rsection-step{display:none!important}
+#receiptWindow .field{display:flex;flex-direction:column;gap:2px;min-width:0!important;width:100%;grid-column:auto!important}
+#receiptWindow .field__label{font-size:10px!important;font-weight:750!important;color:var(--rr-text);display:block;line-height:1.2;margin:0!important}
+#receiptWindow .field__label em{font-style:normal;color:var(--rr-accent)}
+#receiptWindow .mf-optional{font-size:9px;color:var(--rr-sub);font-weight:500}
+#receiptWindow .field input:not([type=hidden]),#receiptWindow .field select,#receiptWindow .field textarea{display:block;width:100%;max-width:100%;min-width:0;height:32px!important;min-height:32px!important;border-radius:8px!important;padding:4px 7px!important;font-size:12px!important;color:var(--rr-text)!important;background:var(--rr-card)!important;border:1px solid var(--rr-line)!important;box-sizing:border-box}
+#receiptWindow .field input:focus,#receiptWindow .field select:focus,#receiptWindow .field textarea:focus{outline:none;box-shadow:0 0 0 2px var(--primary-soft,#fceaf1)!important;border-color:var(--rr-accent)!important}
+#receiptWindow .field textarea{resize:none!important;height:57px!important;min-height:57px!important;line-height:1.4}
+#receiptWindow #receiptBookingSearch{height:36px!important;min-height:36px!important;padding-right:10px!important}
+#receiptWindow .oz-receipt-picker{position:relative;padding:0!important;border:0!important;background:transparent!important}
+#receiptWindow #receiptBookingResults{position:absolute;inset-inline:0;top:100%;width:100%;max-height:min(45dvh,260px);overflow:auto;z-index:120;border:1px solid var(--rr-line);border-radius:10px;background:var(--rr-card);box-shadow:0 10px 28px rgba(0,0,0,.15)}
+#receiptWindow #receiptBookingSummary:empty,#receiptWindow #receiptPaymentHistory:empty{display:none!important}
+#receiptWindow .oz-receipt-summary,#receiptWindow .oz-receipt-history{max-width:100%;min-width:0;color:var(--rr-text);overflow-wrap:anywhere;font-size:10px!important;line-height:1.35!important;margin:0!important;padding:3px 5px!important}
+#receiptWindow #receiptForm .mf-receipt-row,#receiptWindow #receiptForm .mf-receipt-row--two,#receiptWindow #receiptForm .mf-receipt-row--three{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;width:100%;min-width:0}
+#receiptWindow .mf-receipt-row .field{grid-column:auto!important}
+#receiptWindow .mf-choice-group{display:flex;flex-wrap:nowrap;gap:3px;align-items:stretch;min-height:0}
+#receiptWindow .mf-choice{display:flex;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:32px!important;height:32px!important;padding:3px 2px!important;border:1px solid var(--rr-line);border-radius:8px;background:var(--rr-card);color:var(--rr-text);font-size:10px!important;font-weight:750;line-height:1.15;white-space:normal;flex:1 1 0;cursor:pointer}
+#receiptWindow .mf-choice.is-active{color:var(--rr-accent);border-color:var(--rr-accent);background:var(--primary-soft,#fceaf1);box-shadow:none}
+#receiptWindow #receiptDirectionChips .mf-choice[data-receipt-direction="out"].is-active{color:#b42318;border-color:#c43d3d;background:rgba(196,61,61,.09)}
+#receiptWindow #receiptMethod{position:absolute;width:1px!important;height:1px!important;min-height:1px!important;opacity:0;pointer-events:none}
+#receiptWindow .mf-receipt-method{position:relative}
+#receiptWindow .mf-tag-group{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px!important}
+#receiptWindow .mf-tag-group .mf-choice{height:27px!important;min-height:27px!important;font-size:9px!important;padding:2px 1px!important}
+#receiptWindow #receiptAmount{font-size:17px!important;font-weight:900;direction:ltr;text-align:right}
+#receiptWindow .mf-money-words{font-size:9px!important;line-height:1.25;min-height:0;color:var(--rr-accent);font-weight:700;overflow-wrap:anywhere}
+#receiptWindow .mf-receipt-help{font-size:9px!important;line-height:1.3;padding:2px 5px!important;margin:0!important;background:var(--primary-soft,#fceaf1);border-radius:6px;color:var(--rr-text)}
+#receiptWindow .mf-receipt-date{display:flex!important;flex-direction:row!important;align-items:center;gap:5px!important;min-height:14px!important;padding:0!important;border:0!important;background:none!important}
+#receiptWindow .mf-receipt-date .field__note{font-size:9px!important;line-height:1.3;color:var(--rr-sub)}
+#receiptWindow #receiptForm>.mf-receipt-actions{position:sticky;bottom:0;z-index:12;display:grid!important;grid-template-columns:.7fr 1fr 1.35fr;align-items:stretch;gap:5px!important;margin:0!important;padding:5px 0 calc(3px + env(safe-area-inset-bottom))!important;width:100%;background:var(--rr-bg);border-top:1px solid var(--rr-line)}
+#receiptWindow .mf-receipt-actions button{display:inline-flex;justify-content:center;align-items:center;gap:3px;min-height:36px!important;height:36px!important;padding:4px 3px!important;font-size:11px!important;font-weight:800;border-radius:9px;white-space:normal;line-height:1.2}
+#receiptWindow .mf-receipt-actions .primary-btn{background:var(--rr-accent);color:white}
+#receiptWindow .oz-receipt-adjustments[hidden],#receiptWindow .oz-receipt-success[hidden],#receiptWindow #receiptPaymentHistory[hidden],#receiptWindow #receiptBookingResults[hidden]{display:none!important}
+@media(max-width:360px){#receiptWindow .window__body.oz-receipt-page{padding-inline:5px!important}#receiptWindow #receiptForm>.mf-rsection{padding:5px!important}#receiptWindow .mf-choice{font-size:9px!important}#receiptWindow .mf-receipt-actions button{font-size:10px!important}}
+@media(prefers-reduced-motion:reduce){#receiptWindow *{transition:none!important}}
+
+
+
+/* 2.15.87 · Receipt compact refinements: layout rules only, no change in finance semantics. */
+#receiptWindow #receiptBookingSummary:not(:empty){padding:3px 5px!important;display:block!important}
+#receiptWindow #receiptBookingSummary:not(:empty)>strong{font-size:10px!important;line-height:1.25;display:inline;white-space:normal}
+#receiptWindow #receiptBookingSummary .oz-receipt-customer-phone{font-size:9px!important;display:inline;margin-inline-start:5px}
+#receiptWindow #receiptBookingSummary .mf-receipt-event-row{display:flex!important;flex-flow:row nowrap!important;gap:5px!important;overflow:hidden;white-space:nowrap;font-size:9px!important;margin:2px 0!important;max-height:21px}
+#receiptWindow #receiptBookingSummary .mf-receipt-event-row span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#receiptWindow #receiptBookingSummary .oz-receipt-stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:3px!important;margin-top:3px!important}
+#receiptWindow #receiptBookingSummary .oz-receipt-stats>span{min-width:0!important;padding:3px 2px!important;border-radius:6px;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:1px!important}
+#receiptWindow #receiptBookingSummary .oz-receipt-stats small{font-size:9px!important;white-space:nowrap}
+#receiptWindow #receiptBookingSummary .oz-receipt-stats b{font-size:clamp(9px,2.6vw,12px)!important;line-height:1.25!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* The movement classification has its own full-width row. The note has a separate full-width row. */
+#receiptWindow #receiptForm .mf-receipt-row--memo{display:flex!important;flex-direction:column!important;gap:4px!important}
+#receiptWindow #receiptForm .mf-receipt-row--memo>.field{display:flex!important;width:100%!important;grid-column:1/-1!important}
+#receiptWindow #receiptTagChips{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:3px!important}
+#receiptWindow #receiptTagChips .mf-choice{min-width:0;font-size:9px!important;height:29px!important;min-height:29px!important}
+#receiptWindow #receiptNote{height:auto;min-height:44px!important;max-height:126px!important;resize:none!important;overflow-y:hidden;line-height:1.55!important;box-sizing:border-box;}
+/* Retain hidden date input for submission; hide only its visual explanation. */
+#receiptWindow .mf-receipt-date{display:none!important}
+#receiptWindow .mf-receipt-row--memo .field__label{font-size:10px!important}
+/* Number starts at the left; existing calculator affordance retains its right position. */
+#receiptWindow #receiptAmount{direction:ltr!important;text-align:left!important;font-size:16px!important;padding-left:6px!important;padding-right:36px!important}
+#receiptWindow .mf-receipt-form{font-size:11px!important}
+#receiptWindow .mf-receipt-help,#receiptWindow .mf-money-words{font-size:8.5px!important}
+#receiptWindow .mf-rsection-head h3{font-size:10px!important}
+#receiptWindow #receiptForm>.mf-rsection{gap:3px!important;padding:5px 7px!important}
+#receiptWindow #receiptForm{gap:4px!important}
+#receiptWindow #receiptPaymentHistory:not(:empty){max-height:38px!important;overflow:auto!important;font-size:9px!important;padding:2px 4px!important}
+@media(max-width:390px){#receiptWindow #receiptTagChips .mf-choice{font-size:8px!important;padding:2px 0!important}}
+@media(max-width:340px){#receiptWindow #receiptTagChips{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+/* 2.15.88: receipt owns its compact stat grid across Safari/mobile breakpoints. */
+#receiptWindow #receiptBookingSummary .oz-receipt-stats,
+#receiptWindow .oz-receipt-summary .oz-receipt-stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;width:100%;min-width:0;}
+#receiptWindow #receiptBookingSummary .oz-receipt-stats>span,
+#receiptWindow .oz-receipt-summary .oz-receipt-stats>span{grid-column:auto!important;grid-row:auto!important;min-width:0!important;max-width:100%!important;overflow:hidden;}
+#receiptWindow #receiptBookingSummary .oz-receipt-stats b,
+#receiptWindow .oz-receipt-summary .oz-receipt-stats b{min-width:0;max-width:100%;font-size:clamp(9px,2.45vw,12px)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap!important;}
+#receiptWindow #receiptNote{height:auto!important;min-height:44px!important;max-height:126px!important;overflow-y:hidden!important;resize:none!important;line-height:1.55!important;padding-block:7px!important;}
+#receiptWindow .window__body.oz-receipt-page{-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scroll-behavior:auto;min-height:0;}
+#receiptWindow.is-open{height:var(--mf-receipt-viewport,100dvh)!important;max-height:var(--mf-receipt-viewport,100dvh)!important;min-height:0!important;}
+#receiptWindow #receiptForm>.mf-receipt-actions{scroll-margin-bottom:env(safe-area-inset-bottom);}
+#receiptWindow .field input:focus-visible,#receiptWindow .field textarea:focus-visible{outline:2px solid var(--rr-accent)!important;outline-offset:1px;}
+[data-theme="dark"] #receiptWindow{--rr-bg:var(--surface-2,#1d1920);--rr-card:var(--surface,#29232d);--rr-line:var(--border,#604653);--rr-text:var(--text-strong,#f8edf3);--rr-sub:var(--text-2,#bdb0b9);}
+@media(max-width:340px){#receiptWindow #receiptBookingSummary .oz-receipt-stats b{font-size:9px!important;}}

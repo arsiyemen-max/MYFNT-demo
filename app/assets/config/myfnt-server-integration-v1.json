@@ -1,0 +1,100 @@
+{
+  "schema": "myfnt-server-integration-v1",
+  "version": "2.16.133",
+  "implementation_status": "CONTRACT_ONLY_NOT_CONNECTED",
+  "company_isolation": "All endpoints require authenticated server-scoped company_id, never trust client-supplied company_id",
+  "features": {
+    "message_bundle_purchase": {
+      "quote": "GET /api/v1/message-bundles",
+      "request": "POST /api/v1/message-bundle-requests",
+      "status": "GET /api/v1/message-bundle-requests/{id}",
+      "server_rules": [
+        "Require verified principal session",
+        "Apply plan entitlements",
+        "Verify provider payment server-to-server before credit",
+        "Idempotency-Key required",
+        "Never credit SMS from client state",
+        "Keep immutable audit trail",
+        "Customer consent required for SMS"
+      ]
+    },
+    "realtime_notifications": {
+      "push": "POST /api/v1/devices/push-subscriptions",
+      "events": "GET /api/v1/notifications?cursor=...",
+      "requirements": [
+        "Authenticated device subscription",
+        "Signed per-company event data",
+        "Stable event_id for deduplication",
+        "Revoke subscription on session deletion",
+        "Do not expose customer identity in push preview by default",
+        "FCM/APNs or Web Push configuration required"
+      ]
+    },
+    "offline_conflicts": {
+      "push": "POST /api/v1/sync/push",
+      "pull": "GET /api/v1/sync/pull",
+      "rules": [
+        "Unique op_id per durable mutation",
+        "Server transaction enforces unique exclusive booking slot",
+        "Base version compare-and-swap",
+        "Different payment op_id cannot be auto-deduplicated by same amount",
+        "Reject stale writes with 409 and leave local pending record for manual review",
+        "Resolve two-device conflicts on the server"
+      ]
+    },
+    "security_states": {
+      "endpoint": "GET /api/v1/access/status",
+      "accessStatus": [
+        "active",
+        "company_pending",
+        "company_blocked",
+        "admin_blocked",
+        "session_revoked"
+      ],
+      "planStatus": [
+        "active",
+        "expired",
+        "free"
+      ],
+      "requirements": [
+        "Deny writes on server",
+        "Use 401 for missing or revoked session",
+        "Use 403 for forbidden company",
+        "Provide reason code without sensitive data",
+        "Keep local read-only export available"
+      ]
+    },
+    "oauth": {
+      "providers": [
+        "google",
+        "apple"
+      ],
+      "begin": "POST /api/v1/auth/oauth/{provider}/start",
+      "callback": "GET /api/v1/auth/oauth/{provider}/callback",
+      "link": "POST /api/v1/profile/identity-links",
+      "unlink": "DELETE /api/v1/profile/identity-links/{provider}",
+      "requirements": [
+        "Authorization code with PKCE, state, nonce",
+        "Validate issuer, audience, signature and expiry server-side",
+        "Allow linking only after fresh principal authentication",
+        "Phone must be verified before account becomes active",
+        "Never treat locally saved provider flag as verified"
+      ]
+    }
+  },
+  "schema_artifact": "assets/config/myfnt-unified-schema-v3.json",
+  "migration_and_sync_readiness": {
+    "status": "BLOCKED_BACKEND_NOT_DEPLOYED",
+    "required": [
+      "tenant_fk_unique_indexes",
+      "sync_idempotency",
+      "sync_change_log",
+      "cashbox_immutable_commands",
+      "backup_scheduler_quota",
+      "bootstrap_cursor",
+      "device_session_revocation",
+      "media_upload"
+    ],
+    "sql_implementation_verified": false
+  }
+}

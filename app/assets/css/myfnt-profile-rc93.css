@@ -1,0 +1,80 @@
+/* RC92: compact onboarding and stable profile layout. RTL and Safari safe. */
+#ozBusinessChips.oz-business-chips--rich{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:38dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:3px}
+#ozBusinessChips .oz-business-chip{min-height:52px;padding:7px 5px;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;min-width:0}
+#ozBusinessChips .oz-business-chip b{font-size:clamp(10px,2.5vw,13px);line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.oz-auth-card--wizard{max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 12px);overflow-y:auto;overscroll-behavior:contain}
+.mf-profile-readonly{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mf-readonly-item{min-width:0;display:grid;grid-template-columns:18px minmax(0,1fr);gap:3px 7px;padding:11px;border-radius:12px;background:var(--card-bg,rgba(125,125,125,.06));border:1px solid rgba(128,128,128,.13)}
+.mf-readonly-item i{grid-row:span 2;align-self:center;opacity:.72}.mf-readonly-item span{font-size:11px;opacity:.75}.mf-readonly-item strong{font-size:13px;overflow-wrap:anywhere}
+#ozProfilePhotoPreview .fa-solid{font-size:36px;color:var(--text-muted,#777)}
+.mf-profile-photo-action{min-width:38px;min-height:38px;cursor:pointer}
+@media(max-width:380px){#ozBusinessChips.oz-business-chips--rich{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-profile-readonly{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#ozBusinessChips{scroll-behavior:auto}}
+
+.mf-profile-photo-action{position:relative;display:inline-flex;align-items:center;justify-content:center}.mf-avatar-file-input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0;z-index:1}
+
+/* RC93 — stable responsive account header, actual server-upload progress */
+#ozAuthAccount .mf-profile-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"identity photo" "plan plan";align-items:center;gap:10px 12px;padding:clamp(12px,3vw,20px);min-width:0}
+#ozAuthAccount .mf-profile-photo-wrap{grid-area:photo;position:relative;width:clamp(72px,20vw,102px);height:clamp(72px,20vw,102px);min-width:0;margin:0}
+#ozAuthAccount #ozProfilePhotoPreview{width:100%;height:100%;min-height:0;aspect-ratio:1;border-radius:20px;display:grid;place-items:center;overflow:hidden}
+#ozAuthAccount #ozProfilePhotoPreview img{width:100%;height:100%;object-fit:cover}
+#ozAuthAccount .mf-profile-photo-action{position:absolute;inset:auto auto -6px -5px;width:39px;height:39px;min-width:39px;min-height:39px;border-radius:12px;z-index:2;display:grid;place-items:center}
+#ozAuthAccount .mf-profile-identity{grid-area:identity;min-width:0;align-self:center;overflow-wrap:anywhere}
+#ozAuthAccount .mf-profile-identity strong{display:block;font-size:clamp(19px,5vw,27px);line-height:1.4;overflow-wrap:anywhere}
+#ozAuthAccount .mf-profile-city{display:block;font-size:12px;line-height:1.6;opacity:.75}
+#ozAuthAccount .mf-profile-plan{grid-area:plan;position:static;justify-self:stretch;display:flex;justify-content:center;max-width:100%;margin:0}
+#ozAuthAccount .mf-profile-readonly{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#ozAuthAccount .mf-readonly-item{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:center;min-width:0;padding:10px;gap:3px 8px}
+#ozAuthAccount .mf-readonly-item strong{font-size:13px;overflow-wrap:anywhere}
+#ozAuthAccount .mf-avatar-progress{margin:8px 4px 12px;display:flex;flex-direction:column;gap:4px;font-size:12px}
+#ozAuthAccount .mf-avatar-progress[hidden]{display:none!important}
+#ozAuthAccount .mf-avatar-progress progress{width:100%;height:9px;accent-color:#bf0750}
+#companyForm .company-logo-field{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+#companyForm .company-logo-preview{width:clamp(68px,18vw,96px);height:clamp(68px,18vw,96px);flex:0 0 auto;border-radius:16px;overflow:hidden;display:grid;place-items:center}
+#companyForm .company-logo-preview img{width:100%;height:100%;object-fit:contain}
+.mf-company-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;min-width:0}
+.mf-company-chip{font:inherit;font-size:12px;min-height:35px;max-width:100%;padding:7px 11px;line-height:1.3;cursor:pointer;border-radius:999px;border:1px solid rgba(128,128,128,.28);background:var(--card-bg,#fff);color:inherit}
+.mf-company-chip.is-selected{border-color:#bd0750;background:rgba(189,7,80,.09);color:#ae0648;font-weight:700}
+.mf-company-chip:focus-visible{outline:2px solid #bd0750;outline-offset:2px}
+#ozPrefsForm select.mf-chips-select{position:absolute!important;width:1px!important;height:1px!important;opacity:0;pointer-events:none;clip-path:inset(50%)}
+@media(max-width:360px){#ozAuthAccount .mf-profile-readonly{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.mf-company-chip{transition:none!important}}
+
+/* RC94 profile spacing: isolate photo and camera from identity; narrow screens remain readable. */
+#ozAuthAccount .mf-profile-hero{column-gap:clamp(16px,4vw,28px);row-gap:12px;overflow:visible;direction:rtl}
+#ozAuthAccount .mf-profile-photo-wrap{width:clamp(70px,18vw,88px);height:clamp(70px,18vw,88px);align-self:start;isolation:isolate}
+#ozAuthAccount .mf-profile-identity{padding-inline-start:clamp(8px,2vw,16px);min-width:0;overflow:hidden}
+#ozAuthAccount .mf-profile-identity strong{font-size:clamp(18px,4.4vw,25px);line-height:1.5}
+#ozAuthAccount .mf-profile-identity #ozAccountState{font-size:11px;overflow-wrap:anywhere}
+#ozAuthAccount .mf-profile-photo-action{inset:auto auto 4px -9px;width:34px;height:34px;min-width:34px;min-height:34px;box-shadow:0 2px 8px rgba(0,0,0,.12);border:2px solid var(--card-bg,#fff);border-radius:10px}
+#ozAuthAccount .mf-profile-photo-action i{font-size:15px;line-height:1}
+#ozAuthAccount .mf-profile-photo-action:focus-within{outline:2px solid #ba0750;outline-offset:3px}
+@media(max-width:380px){#ozAuthAccount .mf-profile-hero{column-gap:12px}#ozAuthAccount .mf-profile-photo-wrap{width:72px;height:72px}#ozAuthAccount .mf-profile-identity{padding-inline-start:5px}}
+
+/* RC96: guarantee RTL identity and avatar never overlap on compact Samsung Browser screens. */
+#ozAuthAccount .mf-profile-hero{grid-template-columns:minmax(0,1fr) clamp(74px,19vw,92px);column-gap:clamp(16px,5vw,32px);align-items:start}
+#ozAuthAccount .mf-profile-identity{grid-area:identity;padding-inline-start:0;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#ozAuthAccount .mf-profile-photo-wrap{grid-area:photo;width:100%;height:auto;aspect-ratio:1;position:relative;margin:0 0 12px;overflow:visible}
+#ozAuthAccount #ozProfilePhotoPreview{border-radius:18px;overflow:hidden}
+#ozAuthAccount .mf-profile-photo-action{position:absolute;left:-7px;bottom:-8px;right:auto;top:auto;inset:auto auto -8px -7px;z-index:4;width:36px;height:36px;min-width:36px;min-height:36px;border-radius:11px;display:grid;place-items:center}
+#ozAuthAccount .mf-avatar-file-input{position:absolute;inset:0;z-index:5;opacity:0;cursor:pointer}
+#ozAuthAccount .mf-profile-plan{grid-area:plan}
+@media(max-width:370px){#ozAuthAccount .mf-profile-hero{column-gap:14px;grid-template-columns:minmax(0,1fr) 74px}}
+
+/* RC97 — Profile hero on compact Android/Safari: stable RTL grid, no avatar overlap. */
+#ozAuthAccount .mf-profile-hero{display:grid!important;grid-template-columns:clamp(76px,20vw,92px) minmax(0,1fr)!important;grid-template-areas:"photo identity" "plan plan"!important;gap:12px 22px!important;direction:rtl;align-items:center;min-width:0;overflow:visible}
+#ozAuthAccount .mf-profile-photo-wrap{grid-area:photo!important;width:100%!important;aspect-ratio:1;min-width:0;margin:0!important;position:relative}
+#ozAuthAccount .mf-profile-identity{grid-area:identity!important;min-width:0;padding:0!important;overflow-wrap:anywhere}
+#ozAuthAccount #ozProfilePhotoPreview{font-size:0!important;line-height:0!important;overflow:hidden!important;isolation:isolate}
+#ozAuthAccount #ozProfilePhotoPreview>img{display:block;width:100%;height:100%;object-fit:cover;font-size:0}
+#ozAuthAccount #ozProfilePhotoPreview>i{font-size:31px;line-height:1}
+#ozAuthAccount .mf-profile-photo-action{position:absolute!important;top:auto!important;bottom:-6px!important;left:-5px!important;right:auto!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;z-index:4;overflow:hidden;display:grid;place-items:center}
+#ozAuthAccount .mf-profile-photo-action>i{font-size:15px;line-height:1}
+#ozAuthAccount .mf-profile-plan{grid-area:plan!important}
+@media(max-width:370px){#ozAuthAccount .mf-profile-hero{grid-template-columns:72px minmax(0,1fr)!important;column-gap:17px!important}}
+
+/* RC98: keep the authenticated photo frame and identity separate on narrow screens. */
+#ozAuthAccount .mf-profile-hero{min-width:0;isolation:isolate}
+#ozAuthAccount .mf-profile-identity{padding-inline-start:6px!important;min-width:0;overflow-wrap:anywhere}
+#ozAuthAccount .mf-profile-photo-action{bottom:0!important;transform:translateY(-4px)}
+#ozAuthAccount #ozProfilePhotoPreview img:not([src]){display:none!important}

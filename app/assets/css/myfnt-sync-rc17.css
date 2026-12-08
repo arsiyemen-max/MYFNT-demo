@@ -1,0 +1,17 @@
+/* RC17 sync window: visual-only; does not modify app's existing CSS contract */
+#syncWindow .window__body{overscroll-behavior:contain}
+#syncWindow .integration-hero{padding:18px 14px;gap:7px;text-align:center}
+#syncWindow .integration-hero strong{font-size:1rem}
+#syncWindow .mf-rc17-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0 12px}
+#syncWindow .mf-rc17-summary>div{min-width:0;display:grid;justify-items:center;align-content:center;gap:4px;padding:10px 4px;background:var(--surface);border:1px solid var(--border);border-radius:14px;text-align:center}
+#syncWindow .mf-rc17-summary i{color:var(--primary);font-size:16px}
+#syncWindow .mf-rc17-summary strong{font-size:11px}
+#syncWindow .mf-rc17-summary span{font-size:10px;overflow-wrap:anywhere}
+#syncWindow .mf-rc17-message{font-size:12px;line-height:1.8;margin:0 0 9px}
+#syncWindow .mf-rc17-filter{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#syncWindow .mf-rc17-filter label{display:grid;gap:4px;font-size:12px;font-weight:700}
+#syncWindow .mf-rc17-filter select{width:100%;min-width:0;padding:10px 8px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:inherit;font:inherit}
+#syncWindow .mf-sync-row{overflow-wrap:anywhere;min-width:0}
+#syncWindow button[aria-busy=true] i{animation:mf-rc17-spin 1s linear infinite}
+@keyframes mf-rc17-spin{to{transform:rotate(360deg)}}
+@media(max-width:360px){#syncWindow .mf-rc17-summary{grid-template-columns:1fr 1fr}}

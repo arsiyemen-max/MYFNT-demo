@@ -1,0 +1,593 @@
+{
+  "schema": "Myfnt Unified Schema V3",
+  "schema_version": "3.1.0",
+  "frontend_version": "2.16.133",
+  "db_local": {
+    "name": "myfnt-local-3.1",
+    "version": 17,
+    "domain_stores": [
+      "companies",
+      "users",
+      "company_settings",
+      "plans",
+      "company_subscriptions",
+      "booking_packages",
+      "booking_types",
+      "customers",
+      "bookings",
+      "payments",
+      "booking_audit",
+      "payment_audit",
+      "cashbox_controls",
+      "notifications",
+      "sms_templates",
+      "sms_messages",
+      "alert_rules",
+      "company_backups",
+      "support_tickets",
+      "sync_conflicts",
+      "error_logs",
+      "calendar_blocks",
+      "sms_approvals",
+      "notification_jobs"
+    ],
+    "runtime_stores": [
+      "sync_queue",
+      "entity_tombstones",
+      "local_meta",
+      "outbox",
+      "snapshots"
+    ],
+    "reset_policy": "non_destructive; never delete localStorage keys, existing IndexedDB stores, accounts, companies, bookings, payments, or user rows during app startup or upgrade; unsupported legacy schema must be backed up and migrated explicitly",
+    "business_unique_indexes": {
+      "customers": "company_id + customer_no_key",
+      "bookings": "company_id + booking_no_key",
+      "payments": [
+        "company_id + receipt_no_key",
+        "company_id + movement_no_key"
+      ]
+    },
+    "index_key_policy": "Store normalized business reference keys on every domain write, restore and future server ingestion; IndexedDB unique multi-field indexes enforce per-company uniqueness.",
+    "reset_first_launch_warning_ar": "لن يحذف التطبيق بياناتك عند التشغيل أو التحديث. إذا كانت قاعدة البيانات من مخطط قديم غير مدعوم، أوقف الترحيل وخذ نسخة احتياطية قبل المتابعة.",
+    "main_authority": "IndexedDB; memory/localStorage views must never overwrite existing durable bookings or payments",
+    "separate_databases": {
+      "media": {
+        "name": "myfnt-media-v1",
+        "version": 3,
+        "store": "media",
+        "fresh_start_reset": false
+      },
+      "daily_backups": {
+        "name_prefix": "ozan-daily-backups-v1",
+        "version": 3,
+        "store": "daily",
+        "fresh_start_reset": false
+      }
+    },
+    "backup_import_policy": "Only authenticated encrypted MYFNTDB2 files produced with schemaRevision=17 can be restored; internal daily MYFNTDB1 is not an external import.",
+    "upgrade_policy_from_schema_17": "Never clear existing stores or historical data as part of future app updates; any future migration must preserve rows and be tested on a copy."
+  },
+  "server": {
+    "implementation": "contract_only; no Laravel backend or migrations included",
+    "domain_tables": [
+      "companies",
+      "users",
+      "company_settings",
+      "plans",
+      "company_subscriptions",
+      "booking_packages",
+      "booking_types",
+      "customers",
+      "bookings",
+      "payments",
+      "booking_audit",
+      "payment_audit",
+      "cashbox_controls",
+      "notifications",
+      "sms_templates",
+      "sms_messages",
+      "alert_rules",
+      "company_backups",
+      "support_tickets",
+      "sync_conflicts",
+      "error_logs",
+      "calendar_blocks",
+      "sms_approvals",
+      "notification_jobs"
+    ],
+    "server_only_tables": [
+      "account_devices",
+      "account_sessions",
+      "sync_idempotency",
+      "sync_change_log",
+      "subscriptions_usage"
+    ],
+    "primary_key": "uuid",
+    "tenant_key": "company_id",
+    "financial_amounts": "integer minor units",
+    "optimistic_lock": "version",
+    "isolation": "derive company_id from authenticated session",
+    "primary_device_policy": "settings and session control only; booking/payment writes permitted to authorized devices"
+  },
+  "tables": {
+    "companies": {
+      "scope": "tenant_root",
+      "fields": [
+        "id",
+        "owner_user_id",
+        "name",
+        "type",
+        "currency",
+        "status",
+        "logo_object_key",
+        "version",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "users": {
+      "scope": "global",
+      "fields": [
+        "id",
+        "name",
+        "phone_e164",
+        "email",
+        "password_hash",
+        "status",
+        "version",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "company_settings": {
+      "scope": "company",
+      "fields": [
+        "id",
+        "company_id",
+        "language_tag",
+        "calendar_kind",
+        "preferred_notification_time",
+        "currency",
+        "sync_mode",
+        "deposit_policy",
+        "allow_booking_overpayment",
+        "allow_receipt_over_remaining",
+        "required_fields",
+        "show_location_field",
+        "season_enabled",
+        "season_name",
+        "season_start_mmdd",
+        "season_end_mmdd",
+        "reminder_days",
+        "timezone_name",
+        "communication_policy",
+        "version",
+        "created_at",
+        "updated_at"
+      ],
+      "local_revision_field": "local_version (IndexedDB only; separate from server version)"
+    },
+    "plans": {
+      "scope": "global",
+      "fields": [
+        "id",
+        "code",
+        "name",
+        "limits_json",
+        "status",
+        "version",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "company_subscriptions": {
+      "scope": "company",
+      "fields": [
+        "id",
+        "company_id",
+        "plan_id",
+        "status",
+        "starts_at",
+        "expires_at",
+        "version",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "booking_packages": {
+      "scope": "company",
+      "fields": [
+        "id",
+        "company_id",
+        "name",
+        "icon",
+        "regular_price_minor",
+        "season_price_minor",
+        "default_deposit_minor",
+        "currency",
+        "status",
+        "allow_double_booking",
+        "allow_discount",
+        "version",
+        "created_at",
+        "updated_at",
+        "legacy_id",
+        "package_version",
+        "built_in_local",
+        "color"
+      ],
+      "row_storage_note": "Fields include local IndexedDB persisted/derived fields; fields like version are reserved for the future Laravel schema.",
+      "local_revision_field": "local_version (IndexedDB only; separate from server version)"
+    },
+    "booking_types": {
+      "scope": "company",
+      "fields": [
+        "id",
+        "company_id",
+        "code",
+        "name",
+        "active",
+        "version",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "customers": {
+      "scope": "company",
+      "fields": [
+        "id",
+        "company_id",
+        "customer_no",
+        "name",
+        "phone_e164",
+        "address",
+        "notes",
+        "version",
+        "created_at",
+        "updated_at",
+        "legacy_id",
+        "customer_no_key",
+        "phone_key",
+        "name_key",
+        "search_text",
+        "local_created_at",
+        "local_updated_at"
+      ],
+      "row_storage_note": "Fields include local IndexedDB persisted/derived fields; fields like version are reserved for the future Laravel schema."
+    },
+    "bookings": {
+      "scope": "company",
+      "fields": [
+        "id",
+        "company_id",
+        "booking_no",
+        "customer_id",
+        "event_date",
+        "starts_at",
+        "ends_at",
+        "confirmation",
+        "temporary_expires_at",
+        "status",
+        "amount_minor",
+        "paid_minor",
+        "currency",
+        "package_id",
+        "package_version",
+        "package_name_snapshot",
+        "package_price_minor_snapshot",
+        "deposit_minor_snapshot",
+        "discount_minor",
+        "surcharge_minor",
+        "adjustment_reason",
+        "agreed_total_minor",
+        "customer_name_snapshot",
+        "customer_phone_snapshot",
+        "address_snapshot",
+        "description",
+        "identity_type",
+        "identity_number",
+        "legacy_snapshot_unverified",
+        "created_by_id",
+        "created_by_name",
+        "updated_by_id",
+        "updated_by_name",
+        "version",
+        "created_at",
+        "updated_at",
+        "legacy_id",
+        "booking_no_key",
+        "search_text",
+        "local_created_at",
+        "local_updated_at",
+        "server_version"
+      ],
+      "row_storage_note": "Fields include local IndexedDB persisted/derived fields; fields like version are reserved for the future Laravel schema."
+    },
+    "payments": {
+      "scope": "company",
+      "fields": [
+        "id",
+        "company_id",
+        "booking_id",
+        "customer_id",
+        "receipt_no",
+        "movement_no",
+        "direction",
+        "amount_minor",
+        "currency",
+        "payment_method",
+        "external_reference",
+        "memo",
+        "tag",
+        "tag_code",
+        "category_code",
+        "posted_at",
+        "status",
+        "reversal_reason",
+        "version",
+        "created_at",
+        "updated_at",
+        "legacy_id",
+        "receipt_no_key",
+        "movement_no_key",
+        "booking_legacy_id",
+        "customer_legacy_id",
+        "balance_after_minor",
+        "cash_after_minor",
+        "balance_calculated_at",
+        "search_text",
+        "server_version"
+      ],
+      "row_storage_note": "Fields include local IndexedDB persisted/derived fields; fields like version are reserved for the future Laravel schema."
+    },
+    "booking_audit": {
+      "scope": "company",
+      "fields": [
+        "id",
+        "company_id",
+        "booking_id",
+        "action",
+        "changed_fields",
+        "reason",
+        "happened_at",
+        "before_json",
+        "after_json",
+        "source",
+        "version",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "payment_audit": {
+      "scope": "company",
+      "fields": [
+        "id",
+        "company_id",
+        "payment_id",
+        "actor_name_snapshot",
+        "action",
+        "reason",
+        "before_json",
+        "after_json",
+        "happened_at",
+        "source",
+        "version",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "cashbox_controls": {
+      "scope": "company",
+      "fields": [
+        "id",
+        "company_id",
+        "kind",
+        "currency",
+        "effective_date",
+        "amount_minor",
+        "expected_minor",
+        "difference_minor",
+        "reason",
+        "close_id",
+        "actor_name",
+        "created_at",
+        "version",
+        "updated_at"
+      ],
+      "server_readiness": "local-only; authenticated immutable cashbox events and Laravel migrations pending",
+      "adoption_required_before_server_bootstrap": true
+    },
+    "notifications": {
+      "scope": "company",
+      "fields": [
+        "id",
+        "company_id",
+        "user_id",
+        "title",
+        "body",
+        "read_at",
+        "version",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "sms_templates": {
+      "scope": "company",
+      "fields": [
+        "id",
+        "company_id",
+        "code",
+        "name",
+        "content",
+        "channel",
+        "enabled",
+        "version",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "sms_messages": {
+      "scope": "company",
+      "fields": [
+        "id",
+        "company_id",
+        "booking_id",
+        "recipient_e164",
+        "channel",
+        "status",
+        "provider_message_id",
+        "version",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "alert_rules": {
+      "scope": "company",
+      "fields": [
+        "id",
+        "company_id",
+        "name",
+        "event_code",
+        "when_kind",
+        "interval_unit",
+        "interval_value",
+        "recipient_kind",
+        "channels",
+        "customer_template",
+        "staff_template",
+        "priority",
+        "repeat_rule",
+        "enabled",
+        "version",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "company_backups": {
+      "scope": "company",
+      "fields": [
+        "id",
+        "company_id",
+        "object_key",
+        "size_bytes",
+        "checksum_sha256",
+        "version",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "support_tickets": {
+      "scope": "company",
+      "fields": [
+        "id",
+        "company_id",
+        "subject",
+        "status",
+        "priority",
+        "version",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "sync_conflicts": {
+      "scope": "company",
+      "fields": [
+        "id",
+        "company_id",
+        "entity_type",
+        "entity_id",
+        "resolution",
+        "resolved_at",
+        "version",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "error_logs": {
+      "scope": "company",
+      "fields": [
+        "id",
+        "company_id",
+        "code",
+        "message",
+        "occurred_at",
+        "version",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "calendar_blocks": {
+      "scope": "company",
+      "fields": [
+        "id",
+        "company_id",
+        "block_date",
+        "kind",
+        "title",
+        "version",
+        "created_at",
+        "updated_at",
+        "pattern_json"
+      ],
+      "local_revision_field": "local_version (IndexedDB only; separate from server version)"
+    },
+    "sms_approvals": {
+      "scope": "company",
+      "fields": [
+        "id",
+        "company_id",
+        "booking_id",
+        "alert_rule_id",
+        "requested_by_member_id",
+        "scheduled_at",
+        "status",
+        "approved_at",
+        "idempotency_key",
+        "version",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "notification_jobs": {
+      "scope": "company",
+      "fields": [
+        "id",
+        "company_id",
+        "event_code",
+        "scheduled_at",
+        "status",
+        "version",
+        "created_at",
+        "updated_at"
+      ]
+    }
+  },
+  "sync": {
+    "push": "POST /api/v1/sync/push",
+    "pull": "GET /api/v1/sync/pull",
+    "idempotency": "op_id",
+    "transport_enabled": false,
+    "operations": "upsert/archive/void; no financial hard deletes",
+    "bootstrap_creates_queue": false
+  },
+  "notes": [
+    "The listed field catalogue is a canonical mapping baseline; it is NOT executable Laravel migrations.",
+    "Local IndexedDB stores have flexible record shapes. A server migration needs field-by-field business validation.",
+    "FIX70: Normal startup and app updates must not clear localStorage or delete existing accounts, companies, bookings, payments, or IndexedDB rows. Legacy migration must be explicit, backed up, and tested on a copy."
+  ],
+  "numbering_invariants": {
+    "local_sources": "IndexedDB nextDisplaySequence in all UI modes",
+    "scoped_by": "company_id",
+    "business_numbers": {
+      "customers": "customer_no",
+      "bookings": "booking_no",
+      "receipts": "receipt_no",
+      "movements": "movement_no"
+    },
+    "numeric_equivalence": "Arabic-Indic and leading zero variants are treated as the same number",
+    "enforcement": "atomic saveBatch gate + complete backup restore preflight + identityAudit",
+    "server_required": "Laravel unique(company_id, normalized_business_number), separate sequence allocator per company and type; op_id unique",
+    "legacy_duplicates": "diagnose and reconcile explicitly, never auto-renumber historical receipts"
+  },
+  "architecture_notes": []
+}

@@ -1,0 +1,189 @@
+/* OZAN 2.0.2 — تحسينات النموذج والمبالغ، باستخدام متغيرات اللون دون تعارض مع الوضع الداكن. */
+.oz-money-words{display:block;margin-top:5px;line-height:1.7;font-size:.78rem;color:var(--muted,var(--text-muted,#667085));font-weight:600;white-space:normal;overflow-wrap:anywhere}
+.oz-amount-window .window__body{padding-block:18px}.oz-adjustment-summary{padding:12px 14px;background:var(--card-bg,var(--surface,#f7f8fa));border-radius:12px;color:var(--text,#333)}
+.oz-amount-window .field{display:block;width:100%}.oz-amount-window textarea,.oz-amount-window input{width:100%}
+[data-theme="dark"] .oz-money-words{color:#d0d6e2}[data-theme="dark"] .oz-adjustment-summary{background:#222a3a;color:#f2f5fc}
+
+.invoice-details .preview-row strong,.invoice-totals>div{overflow-wrap:anywhere;line-height:1.75}
+
+/* Smart booking 2.0.7 — unobtrusive live price/deposit hints. */
+#bookingPricingHint,#bookingDepositHint{display:block;font-size:11px;line-height:1.55;margin-block-start:3px;color:var(--muted,#766b72);font-weight:500;white-space:normal;}
+#bookingDepositHint[data-state="error"]{color:#b32641;font-weight:650;}
+[data-theme="dark"] #bookingDepositHint[data-state="error"]{color:#ff9fae;}
+#packageChips .smart-chip:focus-visible,#statusChips .booking-kind-chip:focus-visible{outline:2px solid #C4014D;outline-offset:2px;}
+
+/* OZAN V2.0.8 — shortfall decision and 4-action success sheet. */
+#ozDepositDialog[hidden]{display:none!important;}
+.oz-deposit-card{width:min(100%,440px)}
+#ozDepositMessage{white-space:pre-line;line-height:1.9;overflow-wrap:anywhere;text-align:right;margin:10px 0 18px;font-size:13px;color:var(--text-2)}
+.oz-deposit-actions{display:grid;gap:9px}
+.oz-deposit-actions>button{min-height:46px;display:flex;gap:9px;align-items:center;justify-content:center;padding:11px;border-radius:13px;font-size:12px;line-height:1.7;text-align:center}
+.oz-deposit-cancel{background:transparent;color:var(--muted);border:1px solid var(--border)}
+#successWindow .success-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#successWindow .success-action{min-height:117px}
+#successWindow .success-action:disabled{opacity:.65;cursor:not-allowed;border-style:dashed}
+#successWindow .success-action--future{background:var(--surface-2)}
+@media(min-width:720px){#successWindow .success-actions{max-width:580px;grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* V2.1.0: معاينة وتحرير وسندات */
+#previewWindow .oz-preview-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px}
+#previewWindow .oz-preview-header>div:first-child{flex:1;min-width:0;text-align:center;padding-inline-start:76px}
+#previewWindow .oz-preview-header__actions{display:flex;align-items:center;flex:0 0 auto;gap:4px;white-space:nowrap}
+#previewWindow .preview-contact-actions a{text-decoration:none!important}
+#receiptWindow .oz-receipt-picker{position:relative}
+#receiptWindow .oz-receipt-results{max-height:220px;overflow:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:var(--sh-xs);margin-top:6px}
+#receiptWindow .oz-receipt-results button{width:100%;display:flex;flex-direction:column;text-align:start;gap:4px;padding:12px;border:0;background:transparent;color:var(--text-strong);border-bottom:1px solid var(--border)}
+#receiptWindow .oz-receipt-results button:focus,#receiptWindow .oz-receipt-results button:hover{background:var(--primary-soft)}
+#receiptWindow .oz-receipt-results small{color:var(--muted)}
+#receiptWindow .oz-receipt-summary,#receiptWindow .oz-receipt-history,#receiptWindow .oz-receipt-success{display:flex;flex-direction:column;gap:9px;padding:13px;border:1px solid var(--border);border-radius:13px;background:var(--surface-2)}
+#receiptWindow .oz-receipt-history{max-height:180px;overflow:auto}
+#receiptWindow .oz-receipt-success{border-color:var(--primary)}
+#receiptWindow .oz-receipt-success>div{display:flex;gap:10px}
+#receiptWindow .oz-receipt-success button{padding:10px;flex:1;border:1px solid var(--primary);border-radius:10px;color:var(--primary);background:var(--surface)}
+#receiptWindow [hidden],#successWindow [hidden]{display:none!important}
+#successWindow .oz-offline-note{background:var(--surface-2);border-inline-start:4px solid var(--primary);border-radius:10px;padding:12px;font-size:13px;line-height:1.7}
+#bookingForm button.is-busy{cursor:progress;opacity:.8;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#bookingForm button.is-busy .fa-spin{animation:none}}
+
+/* Unified package visual identity without changing selection behavior */
+#packageChips .smart-chip{border-color:var(--package-accent,var(--border));border-width:1.5px}
+#packageChips .smart-chip:not(.is-active) i{color:var(--package-accent,var(--primary))}
+#packageChips .smart-chip.is-active{box-shadow:inset 0 0 0 2px var(--package-accent,#C4014D),0 4px 13px rgba(0,0,0,.09)}
+
+/* Myfnt 2.14.26: keep numeric inputs aligned while supplemental labels update. */
+#bookingForm #bookingAmount,#bookingForm #bookingPaid{box-sizing:border-box;min-width:0;width:100%;font-variant-numeric:tabular-nums;}
+#bookingForm #bookingAmountWords:not([hidden]){display:block;min-height:1.5em;max-height:3em;overflow-y:auto;overflow-wrap:anywhere;}
+#bookingForm #bookingPricingHint:not([hidden]){max-height:3.2em;overflow:auto;overflow-wrap:anywhere;}
+
+/* 2.14.41 - Fixed-price contract UI; isolated from existing form geometry. */
+#bookingAmount[data-fixed-price="true"]{cursor:pointer;caret-color:transparent;background-image:linear-gradient(0deg,transparent,transparent)}
+#bookingAmount[data-fixed-price="true"]:focus{outline:2px solid var(--primary,#c4014d);outline-offset:1px}
+.mfcalc-field:has(#bookingAmount[readonly]) .mfcalc-launch{display:none}
+.mf-fixed-price-overlay[hidden]{display:none!important}
+.mf-fixed-price-overlay{position:fixed;inset:0;z-index:4000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.56);backdrop-filter:blur(6px)}
+.mf-fixed-price-card{width:min(100%,390px);max-height:90dvh;overflow-y:auto;border-radius:22px;border:1px solid var(--border,rgba(140,140,140,.3));background:var(--surface,#fff);color:var(--text,#1d1d1d);box-shadow:0 22px 64px rgba(0,0,0,.22);padding:22px;text-align:center}
+.mf-fixed-price-icon{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:16px;background:rgba(196,1,77,.08);color:#c4014d;font-size:23px}
+.mf-fixed-price-card h3{font-size:1.18rem;margin:12px 0 8px}
+.mf-fixed-price-card p{font-size:.91rem;line-height:1.8;opacity:.82;margin:0 0 16px}
+.mf-fixed-price-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mf-fixed-price-actions button{min-width:0;white-space:normal}
+.mf-fixed-price-actions [data-fixed-price-action="close"]{grid-column:1/-1}
+[data-theme="dark"] .mf-fixed-price-card{background:#22212a;color:#f7f7f7;border-color:#49434e}
+@media (prefers-reduced-motion:reduce){.mf-fixed-price-overlay{backdrop-filter:none}}
+
+/* 2.14.48: dedicated UI refinements; keep original responsive tokens. */
+#myfntQuickActions[hidden]{display:none!important}
+.mf-quick-actions{position:fixed;inset:0;z-index:3400;pointer-events:none}
+.mf-quick-backdrop{position:absolute;inset:0;background:rgba(15,17,25,.43);border:0;width:100%;height:100%;backdrop-filter:blur(4px);pointer-events:auto}
+.mf-quick-wheel{position:absolute;inset:auto 0 calc(84px + env(safe-area-inset-bottom,0px)) auto;width:min(100vw,340px);height:260px;pointer-events:none}
+.mf-quick-bubble{position:absolute;pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:7px;flex-direction:column;min-width:94px;max-width:145px;min-height:64px;padding:9px;border:1px solid color-mix(in srgb,var(--primary) 32%,var(--border));border-radius:22px;background:var(--surface,#fff);color:var(--text-strong,#171717);box-shadow:0 8px 28px rgba(0,0,0,.15);font-size:12px;font-weight:700;line-height:1.4;font-family:inherit;text-align:center;animation:mf-bubble-in .22s both}
+.mf-quick-bubble i{color:var(--primary);font-size:20px}
+.mf-quick-bubble:nth-child(1){bottom:160px;right:20px}.mf-quick-bubble:nth-child(2){bottom:114px;right:136px;animation-delay:.035s}.mf-quick-bubble:nth-child(3){bottom:40px;right:146px;animation-delay:.07s}.mf-quick-bubble:nth-child(4){bottom:0;right:24px;animation-delay:.105s}
+#addBtn[aria-expanded="true"]{z-index:3500;transform:rotate(45deg);transition:transform .2s;background:var(--primary);color:white}
+@keyframes mf-bubble-in{from{opacity:0;transform:translateY(14px) scale(.86)}to{opacity:1;transform:translateY(0) scale(1)}}
+.month-nav__arrow{display:flex!important;align-items:center;justify-content:center;flex-direction:column;gap:1px}
+.month-nav__arrow small{font-size:9px;line-height:1.1;font-weight:600;white-space:nowrap}
+.mf-empty-month{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;border:1px dashed var(--border);border-radius:18px;padding:22px 16px;margin:12px;max-width:100%;background:var(--surface-2,#fafafa);color:var(--text-strong,#333)}
+.mf-empty-month i{color:var(--primary);font-size:24px}.mf-empty-month small{max-width:270px;color:var(--muted);line-height:1.7}
+#calendarGrid,#calendarGrid *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.calendar-day.is-season:not(.is-selected){border-top:1px solid #eab308!important;border-inline-start:1px solid #eab308!important;border-bottom-color:transparent!important;border-inline-end-color:transparent!important}
+#notificationBtn.mf-has-unread i{animation:mf-notification-ring 5s ease-in-out infinite;transform-origin:top center}
+@keyframes mf-notification-ring{0%,87%,100%{transform:rotate(0)}90%{transform:rotate(-8deg)}93%{transform:rotate(7deg)}96%{transform:rotate(-4deg)}}
+@media(prefers-reduced-motion:reduce){.mf-quick-bubble,#notificationBtn.mf-has-unread i{animation:none!important}}
+@media(max-width:360px){.mf-quick-wheel{transform:scale(.83);transform-origin:bottom right}}
+
+.mf-season-hijri{display:block;min-height:1.5em;color:var(--muted);font-size:11px;font-weight:500;line-height:1.5}
+
+
+/* Right-edge compact pill: vertically draggable; retracts during scrolling. */
+:root{--mf-fab-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+#addBtn.fab{
+ position:fixed!important;right:0!important;left:auto!important;
+ bottom:var(--mf-fab-bottom)!important;
+ width:90px!important;height:30px!important;min-width:90px!important;
+ max-width:90px!important;min-height:30px!important;max-height:30px!important;
+ margin:0!important;padding:0!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+ border:0!important;border-radius:999px 0 0 999px!important;
+ background:var(--primary,#c4014d)!important;
+ box-shadow:-3px 4px 10px rgba(150,0,65,.24)!important;
+ isolation:isolate;overflow:hidden;
+ color:#fff!important;font-size:20px;z-index:3500;
+ touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+ transform:translateX(0);opacity:1;
+ transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .26s ease,visibility .26s ease,box-shadow .2s ease!important;
+ animation:mf-pill-appear .42s ease-out backwards;
+}
+#addBtn.fab::before,#addBtn.fab::after{content:none!important}
+#addBtn.fab .mf-fab-text{position:relative;z-index:1;color:#fff;font-size:12px;font-weight:700;line-height:1;white-space:nowrap}
+#addBtn.fab>i{position:relative;z-index:1;font-size:19px;color:#fff;text-shadow:none;transition:transform .2s ease}
+#addBtn.fab[aria-expanded="true"]>i{transform:rotate(45deg)}
+#addBtn.fab.mf-fab-scroll-hidden:not(.mf-fab-moving){transform:translateX(75px)!important;pointer-events:none!important}
+#addBtn.fab.mf-fab-moving{animation:none!important;transition:none!important;box-shadow:-5px 6px 14px rgba(150,0,65,.38)!important}
+body.has-window #addBtn.fab,body.mf-quick-visible #addBtn.fab{
+ opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+ transform:translateX(95px)!important;animation:none!important;
+}
+.mf-quick-wheel{bottom:calc(var(--mf-fab-bottom) + 30px)!important}
+@keyframes mf-pill-appear{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#addBtn.fab{animation:none!important;transition:none!important}}
+
+/* Booking name and phone stay in the same two-column row, including narrow phones. */
+#bookingForm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#bookingForm>.field--full,
+#bookingForm>.sticky-actions{grid-column:1/-1!important}
+#bookingForm>label.field:has(#customerName),
+#bookingForm>label.mf-contact-field:has(#customerPhone){grid-column:auto!important;min-width:0}
+#bookingForm>label.field:has(#customerName) input{min-width:0}
+#bookingForm .mf-contact-control{position:relative;min-width:0}
+#bookingForm .mf-contact-field #customerPhone{
+  min-width:0;width:100%;padding-inline-start:2.55rem!important;
+  padding-inline-end:4.2rem!important;font-size:12px;
+}
+#bookingForm .mf-contact-field .mf-phone-country{
+  position:absolute;inset-inline-end:4px;bottom:7px;
+  min-height:28px;max-width:65px;padding:2px 4px;
+  border:1px solid color-mix(in srgb,var(--border) 65%,transparent);
+  border-radius:8px;background:color-mix(in srgb,var(--surface) 35%,transparent);
+  color:var(--text-2);font-size:10px;font-weight:700;
+  box-shadow:none;white-space:nowrap;
+}
+#bookingForm .mf-contact-field .mf-contact-select{
+  inset-inline-start:4px!important;bottom:6px;width:31px;height:31px;
+  background:transparent;border-color:color-mix(in srgb,var(--border) 55%,transparent);
+}
+@media(max-width:360px){
+  #bookingForm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:7px}
+  #bookingForm .mf-contact-field #customerPhone{font-size:11px;padding-inline-end:3.75rem!important}
+  #bookingForm .mf-contact-field .mf-phone-country{font-size:9px;max-width:57px}
+}
+
+/* Phone input: slightly right-shifted and larger without changing phone parsing. */
+#bookingForm>label.mf-contact-field{transform:translateX(5px);width:calc(100% - 5px);min-width:0}
+#bookingForm .mf-contact-field #customerPhone{font-size:15px!important;min-height:42px;padding-inline-start:2.4rem!important;padding-inline-end:3.9rem!important}
+#bookingForm .mf-contact-field .mf-phone-country{font-size:11px;max-width:64px}
+@media(max-width:360px){#bookingForm .mf-contact-field #customerPhone{font-size:14px!important;padding-inline-end:3.55rem!important}}
+
+/* Myfnt 2.15.45 — available-date selection, isolated from booking form geometry. */
+.mf-nearest-window .window__body{display:flex;flex-direction:column;gap:13px;min-width:0;overflow-y:auto}
+.mf-nearest-selected{padding:12px;border:1px solid var(--border,#ddd);background:var(--surface-2,#f8f8f8);border-radius:13px;font-weight:700;overflow-wrap:anywhere;font-size:13px}
+.mf-nearest-month-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px;align-items:center;text-align:center}
+.mf-nearest-month-nav strong{font-size:13px;min-width:0}
+.mf-nearest-month-nav button{font-size:11px;min-width:0;padding:8px}
+.mf-nearest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start;min-height:90px}
+.mf-nearest-chip{min-height:44px;padding:8px 4px;border-radius:12px;border:1px solid #16864e;background:color-mix(in srgb,#20a567 10%,var(--surface,#fff));color:var(--text-strong,#192a21);font-size:12px;font-weight:750;font-family:inherit;transition:transform .12s,border-color .12s}
+.mf-nearest-chip:active{transform:scale(.97)}.mf-nearest-chip:focus-visible{outline:2px solid #16864e;outline-offset:2px}
+.mf-nearest-empty{grid-column:1/-1;text-align:center;font-size:12px;line-height:1.8;color:var(--muted,#777)}
+.mf-nearest-note{font-size:11px;line-height:1.75;color:var(--muted,#777);margin:0}
+[data-theme='dark'] .mf-nearest-chip{background:#163b2c;color:#e8fff4;border-color:#39a66e}
+@media(max-width:350px){.mf-nearest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.mf-nearest-chip{transition:none}}
+
+/* Myfnt 2.15.45 — calm five-second activity reminders. */
+.mf-activity-tip[hidden]{display:none!important}
+.mf-activity-tip{position:fixed;inset-inline:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:480px;margin-inline:auto;z-index:2950;display:flex;align-items:center;gap:10px;padding:13px 12px;border:1px solid color-mix(in srgb,var(--primary,#c4014d) 28%,var(--border,#ccc));border-radius:17px;background:var(--surface,#fff);color:var(--text-strong,#222);box-shadow:0 10px 35px rgba(12,10,16,.13);animation:mf-activity-rise .2s ease-out}
+.mf-activity-tip>i{color:var(--primary,#c4014d);font-size:19px;flex-shrink:0}
+.mf-activity-tip__message{flex:1;min-width:0;font-size:12px;line-height:1.8;font-weight:650}
+.mf-activity-tip__close{width:31px;height:31px;flex-shrink:0;border:0;border-radius:10px;background:var(--surface-2,#f5f5f5);color:inherit}
+@keyframes mf-activity-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.mf-activity-tip{animation:none}}

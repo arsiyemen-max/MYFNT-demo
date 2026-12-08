@@ -1,0 +1,8 @@
+/* Customer link: composed within existing form without changing original grid. */
+.mf-customer-match{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--primary,#C4014D) 25%,transparent);border-radius:12px;background:var(--surface,#fff);font-size:13px}
+.mf-customer-match[hidden]{display:none}
+.mf-customer-match__row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.mf-customer-match__actions{display:flex;flex-wrap:wrap;gap:6px}
+.mf-customer-match button{border:1px solid #C4014D;color:#C4014D;background:transparent;border-radius:9px;padding:7px 10px;cursor:pointer;font:inherit}
+.mf-customer-match button:focus-visible{outline:2px solid #C4014D;outline-offset:2px}
+.mf-customer-match .mf-customer-match__linked{color:var(--text,#252525)}

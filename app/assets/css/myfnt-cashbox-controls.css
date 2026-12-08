@@ -1,0 +1,10 @@
+/* Myfnt 2.15.45 — cash count, uses shared theme tokens. */
+.mf-cashbox-title{flex-wrap:wrap}.mf-cashbox-action{margin-inline-start:auto;min-height:40px;font-size:12px;border-radius:12px;display:inline-flex;align-items:center;gap:7px}
+.mf-category-pill{background:var(--surface-2)!important;border:1px solid var(--border)!important;color:var(--text-strong)!important;font-weight:700}
+.mf-cash-control{display:grid;gap:13px}.mf-cash-control-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mf-cash-control-metrics>div{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px;display:grid;gap:4px;min-width:0}
+.mf-cash-control-metrics>div:first-child{grid-column:1/-1}.mf-cash-control-metrics small{color:var(--text-2);font-size:11px}.mf-cash-control-metrics strong{color:var(--text-strong);font-size:clamp(15px,4.7vw,23px);overflow-wrap:anywhere}
+.mf-cash-control-help{color:var(--text-2);line-height:1.85;font-size:11px}.mf-cash-control-item{border-top:1px solid var(--border);padding:10px 0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:12px;color:var(--text-strong)}.mf-cash-control-item small{grid-column:1/-1;color:var(--text-2)}
+#myfntCashboxSummary h4{margin:5px 0 0;font-size:14px;color:var(--text-strong)}.mf-cash-control .field{min-width:0}
+@media(max-width:380px){.mf-cash-control-metrics{grid-template-columns:1fr}.mf-cash-control-metrics>div:first-child{grid-column:auto}.mf-cashbox-action{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.mf-cash-control *{animation:none!important;transition:none!important}}
